@@ -1,0 +1,2513 @@
+----------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Logs/FinalProject.log
+  log type:  text
+ opened on:   8 Apr 2025, 15:50:03
+
+. 
+. **************
+. * Input data *
+. **************
+. 
+. *import data
+. *import excel "Input/FinalProject_new.xlsx", firstrow clear
+. * save "Input/Economic Growth Indicators.dta", replace
+. use "Input/Economic Growth Indicators.dta", replace
+
+. 
+. 
+. **************************
+. * Clean and Prepare Data *
+. **************************
+. 
+.         describe
+
+Contains data from Input/Economic Growth Indicators.dta
+ Observations:         2,604                  
+    Variables:            68                  28 Mar 2025 12:50
+----------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------
+CountryName     str30   %30s                  Country Name
+CountryCode     str3    %9s                   Country Code
+SeriesName      str64   %64s                  Series Name
+SeriesCode      str20   %20s                  Series Code
+YR1960          str18   %18s                  1960 [YR1960]
+YR1961          str18   %18s                  1961 [YR1961]
+YR1962          str18   %18s                  1962 [YR1962]
+YR1963          str18   %18s                  1963 [YR1963]
+YR1964          str18   %18s                  1964 [YR1964]
+YR1965          str18   %18s                  1965 [YR1965]
+YR1966          str18   %18s                  1966 [YR1966]
+YR1967          str18   %18s                  1967 [YR1967]
+YR1968          str18   %18s                  1968 [YR1968]
+YR1969          str18   %18s                  1969 [YR1969]
+YR1970          str18   %18s                  1970 [YR1970]
+YR1971          str18   %18s                  1971 [YR1971]
+YR1972          str18   %18s                  1972 [YR1972]
+YR1973          str18   %18s                  1973 [YR1973]
+YR1974          str18   %18s                  1974 [YR1974]
+YR1975          str18   %18s                  1975 [YR1975]
+YR1976          str18   %18s                  1976 [YR1976]
+YR1977          str18   %18s                  1977 [YR1977]
+YR1978          str18   %18s                  1978 [YR1978]
+YR1979          str18   %18s                  1979 [YR1979]
+YR1980          str18   %18s                  1980 [YR1980]
+YR1981          str18   %18s                  1981 [YR1981]
+YR1982          str18   %18s                  1982 [YR1982]
+YR1983          str18   %18s                  1983 [YR1983]
+YR1984          str18   %18s                  1984 [YR1984]
+YR1985          str18   %18s                  1985 [YR1985]
+YR1986          str18   %18s                  1986 [YR1986]
+YR1987          str18   %18s                  1987 [YR1987]
+YR1988          str18   %18s                  1988 [YR1988]
+YR1989          str18   %18s                  1989 [YR1989]
+YR1990          str18   %18s                  1990 [YR1990]
+YR1991          str18   %18s                  1991 [YR1991]
+YR1992          str18   %18s                  1992 [YR1992]
+YR1993          str18   %18s                  1993 [YR1993]
+YR1994          str18   %18s                  1994 [YR1994]
+YR1995          str18   %18s                  1995 [YR1995]
+YR1996          str18   %18s                  1996 [YR1996]
+YR1997          str18   %18s                  1997 [YR1997]
+YR1998          str18   %18s                  1998 [YR1998]
+YR1999          str18   %18s                  1999 [YR1999]
+YR2000          str18   %18s                  2000 [YR2000]
+YR2001          str18   %18s                  2001 [YR2001]
+YR2002          str18   %18s                  2002 [YR2002]
+YR2003          str18   %18s                  2003 [YR2003]
+YR2004          str18   %18s                  2004 [YR2004]
+YR2005          str18   %18s                  2005 [YR2005]
+YR2006          str18   %18s                  2006 [YR2006]
+YR2007          str18   %18s                  2007 [YR2007]
+YR2008          str18   %18s                  2008 [YR2008]
+YR2009          str18   %18s                  2009 [YR2009]
+YR2010          str18   %18s                  2010 [YR2010]
+YR2011          str18   %18s                  2011 [YR2011]
+YR2012          str18   %18s                  2012 [YR2012]
+YR2013          str18   %18s                  2013 [YR2013]
+YR2014          str18   %18s                  2014 [YR2014]
+YR2015          str18   %18s                  2015 [YR2015]
+YR2016          str18   %18s                  2016 [YR2016]
+YR2017          str18   %18s                  2017 [YR2017]
+YR2018          str18   %18s                  2018 [YR2018]
+YR2019          str18   %18s                  2019 [YR2019]
+YR2020          str18   %18s                  2020 [YR2020]
+YR2021          str18   %18s                  2021 [YR2021]
+YR2022          str18   %18s                  2022 [YR2022]
+YR2023          str18   %18s                  2023 [YR2023]
+----------------------------------------------------------------------------------------
+Sorted by: 
+
+.         summarize
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+ CountryName |          0
+ CountryCode |          0
+  SeriesName |          0
+  SeriesCode |          0
+      YR1960 |          0
+-------------+---------------------------------------------------------
+      YR1961 |          0
+      YR1962 |          0
+      YR1963 |          0
+      YR1964 |          0
+      YR1965 |          0
+-------------+---------------------------------------------------------
+      YR1966 |          0
+      YR1967 |          0
+      YR1968 |          0
+      YR1969 |          0
+      YR1970 |          0
+-------------+---------------------------------------------------------
+      YR1971 |          0
+      YR1972 |          0
+      YR1973 |          0
+      YR1974 |          0
+      YR1975 |          0
+-------------+---------------------------------------------------------
+      YR1976 |          0
+      YR1977 |          0
+      YR1978 |          0
+      YR1979 |          0
+      YR1980 |          0
+-------------+---------------------------------------------------------
+      YR1981 |          0
+      YR1982 |          0
+      YR1983 |          0
+      YR1984 |          0
+      YR1985 |          0
+-------------+---------------------------------------------------------
+      YR1986 |          0
+      YR1987 |          0
+      YR1988 |          0
+      YR1989 |          0
+      YR1990 |          0
+-------------+---------------------------------------------------------
+      YR1991 |          0
+      YR1992 |          0
+      YR1993 |          0
+      YR1994 |          0
+      YR1995 |          0
+-------------+---------------------------------------------------------
+      YR1996 |          0
+      YR1997 |          0
+      YR1998 |          0
+      YR1999 |          0
+      YR2000 |          0
+-------------+---------------------------------------------------------
+      YR2001 |          0
+      YR2002 |          0
+      YR2003 |          0
+      YR2004 |          0
+      YR2005 |          0
+-------------+---------------------------------------------------------
+      YR2006 |          0
+      YR2007 |          0
+      YR2008 |          0
+      YR2009 |          0
+      YR2010 |          0
+-------------+---------------------------------------------------------
+      YR2011 |          0
+      YR2012 |          0
+      YR2013 |          0
+      YR2014 |          0
+      YR2015 |          0
+-------------+---------------------------------------------------------
+      YR2016 |          0
+      YR2017 |          0
+      YR2018 |          0
+      YR2019 |          0
+      YR2020 |          0
+-------------+---------------------------------------------------------
+      YR2021 |          0
+      YR2022 |          0
+      YR2023 |          0
+
+. 
+.         list YR1960 if !missing(YR1960) in 1/10
+
+     +--------+
+     | YR1960 |
+     |--------|
+  1. |     .. |
+  2. |     .. |
+  3. |     .. |
+  4. |     .. |
+  5. |     .. |
+     |--------|
+  6. |     .. |
+  7. |     .. |
+  8. |     .. |
+  9. |     .. |
+ 10. |     .. |
+     +--------+
+
+.         foreach var of varlist YR* {
+  2.                 replace `var' = subinstr(`var', "..", "", .) // Remove commas
+  3.                 replace `var' = trim(`var')                 // Trim spaces
+  4.         }
+(2,376 real changes made)
+(0 real changes made)
+(2,044 real changes made)
+(0 real changes made)
+(2,023 real changes made)
+(0 real changes made)
+(2,018 real changes made)
+(0 real changes made)
+(2,008 real changes made)
+(0 real changes made)
+(1,984 real changes made)
+(0 real changes made)
+(1,962 real changes made)
+(0 real changes made)
+(1,937 real changes made)
+(0 real changes made)
+(1,928 real changes made)
+(0 real changes made)
+(1,908 real changes made)
+(0 real changes made)
+(1,726 real changes made)
+(0 real changes made)
+(1,644 real changes made)
+(0 real changes made)
+(1,633 real changes made)
+(0 real changes made)
+(1,622 real changes made)
+(0 real changes made)
+(1,611 real changes made)
+(0 real changes made)
+(1,580 real changes made)
+(0 real changes made)
+(1,546 real changes made)
+(0 real changes made)
+(1,527 real changes made)
+(0 real changes made)
+(1,498 real changes made)
+(0 real changes made)
+(1,484 real changes made)
+(0 real changes made)
+(1,412 real changes made)
+(0 real changes made)
+(1,355 real changes made)
+(0 real changes made)
+(1,306 real changes made)
+(0 real changes made)
+(1,287 real changes made)
+(0 real changes made)
+(1,279 real changes made)
+(0 real changes made)
+(1,247 real changes made)
+(0 real changes made)
+(1,213 real changes made)
+(0 real changes made)
+(1,201 real changes made)
+(0 real changes made)
+(1,184 real changes made)
+(0 real changes made)
+(1,156 real changes made)
+(0 real changes made)
+(1,093 real changes made)
+(0 real changes made)
+(997 real changes made)
+(0 real changes made)
+(962 real changes made)
+(0 real changes made)
+(919 real changes made)
+(0 real changes made)
+(892 real changes made)
+(0 real changes made)
+(834 real changes made)
+(0 real changes made)
+(808 real changes made)
+(0 real changes made)
+(792 real changes made)
+(0 real changes made)
+(778 real changes made)
+(0 real changes made)
+(754 real changes made)
+(0 real changes made)
+(725 real changes made)
+(0 real changes made)
+(696 real changes made)
+(0 real changes made)
+(684 real changes made)
+(0 real changes made)
+(659 real changes made)
+(0 real changes made)
+(638 real changes made)
+(0 real changes made)
+(581 real changes made)
+(0 real changes made)
+(575 real changes made)
+(0 real changes made)
+(564 real changes made)
+(0 real changes made)
+(557 real changes made)
+(0 real changes made)
+(536 real changes made)
+(0 real changes made)
+(521 real changes made)
+(0 real changes made)
+(526 real changes made)
+(0 real changes made)
+(517 real changes made)
+(0 real changes made)
+(506 real changes made)
+(0 real changes made)
+(496 real changes made)
+(0 real changes made)
+(522 real changes made)
+(0 real changes made)
+(530 real changes made)
+(0 real changes made)
+(535 real changes made)
+(0 real changes made)
+(587 real changes made)
+(0 real changes made)
+(595 real changes made)
+(0 real changes made)
+(636 real changes made)
+(0 real changes made)
+(645 real changes made)
+(0 real changes made)
+(696 real changes made)
+(0 real changes made)
+(849 real changes made)
+(0 real changes made)
+
+. 
+.         destring YR*, replace
+YR1960: all characters numeric; replaced as double
+(2376 missing values generated)
+YR1961: all characters numeric; replaced as double
+(2044 missing values generated)
+YR1962: all characters numeric; replaced as double
+(2023 missing values generated)
+YR1963: all characters numeric; replaced as double
+(2018 missing values generated)
+YR1964: all characters numeric; replaced as double
+(2008 missing values generated)
+YR1965: all characters numeric; replaced as double
+(1984 missing values generated)
+YR1966: all characters numeric; replaced as double
+(1962 missing values generated)
+YR1967: all characters numeric; replaced as double
+(1937 missing values generated)
+YR1968: all characters numeric; replaced as double
+(1928 missing values generated)
+YR1969: all characters numeric; replaced as double
+(1908 missing values generated)
+YR1970: all characters numeric; replaced as double
+(1726 missing values generated)
+YR1971: all characters numeric; replaced as double
+(1644 missing values generated)
+YR1972: all characters numeric; replaced as double
+(1633 missing values generated)
+YR1973: all characters numeric; replaced as double
+(1622 missing values generated)
+YR1974: all characters numeric; replaced as double
+(1611 missing values generated)
+YR1975: all characters numeric; replaced as double
+(1580 missing values generated)
+YR1976: all characters numeric; replaced as double
+(1546 missing values generated)
+YR1977: all characters numeric; replaced as double
+(1527 missing values generated)
+YR1978: all characters numeric; replaced as double
+(1498 missing values generated)
+YR1979: all characters numeric; replaced as double
+(1484 missing values generated)
+YR1980: all characters numeric; replaced as double
+(1412 missing values generated)
+YR1981: all characters numeric; replaced as double
+(1355 missing values generated)
+YR1982: all characters numeric; replaced as double
+(1306 missing values generated)
+YR1983: all characters numeric; replaced as double
+(1287 missing values generated)
+YR1984: all characters numeric; replaced as double
+(1279 missing values generated)
+YR1985: all characters numeric; replaced as double
+(1247 missing values generated)
+YR1986: all characters numeric; replaced as double
+(1213 missing values generated)
+YR1987: all characters numeric; replaced as double
+(1201 missing values generated)
+YR1988: all characters numeric; replaced as double
+(1184 missing values generated)
+YR1989: all characters numeric; replaced as double
+(1156 missing values generated)
+YR1990: all characters numeric; replaced as double
+(1093 missing values generated)
+YR1991: all characters numeric; replaced as double
+(997 missing values generated)
+YR1992: all characters numeric; replaced as double
+(962 missing values generated)
+YR1993: all characters numeric; replaced as double
+(919 missing values generated)
+YR1994: all characters numeric; replaced as double
+(892 missing values generated)
+YR1995: all characters numeric; replaced as double
+(834 missing values generated)
+YR1996: all characters numeric; replaced as double
+(808 missing values generated)
+YR1997: all characters numeric; replaced as double
+(792 missing values generated)
+YR1998: all characters numeric; replaced as double
+(778 missing values generated)
+YR1999: all characters numeric; replaced as double
+(754 missing values generated)
+YR2000: all characters numeric; replaced as double
+(725 missing values generated)
+YR2001: all characters numeric; replaced as double
+(696 missing values generated)
+YR2002: all characters numeric; replaced as double
+(684 missing values generated)
+YR2003: all characters numeric; replaced as double
+(659 missing values generated)
+YR2004: all characters numeric; replaced as double
+(638 missing values generated)
+YR2005: all characters numeric; replaced as double
+(581 missing values generated)
+YR2006: all characters numeric; replaced as double
+(575 missing values generated)
+YR2007: all characters numeric; replaced as double
+(564 missing values generated)
+YR2008: all characters numeric; replaced as double
+(557 missing values generated)
+YR2009: all characters numeric; replaced as double
+(536 missing values generated)
+YR2010: all characters numeric; replaced as double
+(521 missing values generated)
+YR2011: all characters numeric; replaced as double
+(526 missing values generated)
+YR2012: all characters numeric; replaced as double
+(517 missing values generated)
+YR2013: all characters numeric; replaced as double
+(506 missing values generated)
+YR2014: all characters numeric; replaced as double
+(496 missing values generated)
+YR2015: all characters numeric; replaced as double
+(522 missing values generated)
+YR2016: all characters numeric; replaced as double
+(530 missing values generated)
+YR2017: all characters numeric; replaced as double
+(535 missing values generated)
+YR2018: all characters numeric; replaced as double
+(587 missing values generated)
+YR2019: all characters numeric; replaced as double
+(595 missing values generated)
+YR2020: all characters numeric; replaced as double
+(636 missing values generated)
+YR2021: all characters numeric; replaced as double
+(645 missing values generated)
+YR2022: all characters numeric; replaced as double
+(696 missing values generated)
+YR2023: all characters numeric; replaced as double
+(849 missing values generated)
+
+. 
+.         drop SeriesCode 
+
+. 
+.         duplicates report CountryName CountryCode SeriesName
+
+Duplicates in terms of CountryName CountryCode SeriesName
+
+--------------------------------------
+   Copies | Observations       Surplus
+----------+---------------------------
+        1 |         2604             0
+--------------------------------------
+
+. 
+.         reshape long YR, i(SeriesName CountryName) j(Year)
+(j = 1960 1961 1962 1963 1964 1965 1966 1967 1968 1969 1970 1971 1972 1973 1974 1975 197
+> 6 1977 1978 1979 1980 1981 1982 1983 1984 1985 1986 1987 1988 1989 1990 1991 1992 1993
+>  1994 1995 1996 1997 1998 1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 
+> 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations            2,604   ->   166,656     
+Number of variables                  67   ->   5           
+j variable (64 values)                    ->   Year
+xij variables:
+               YR1960 YR1961 ... YR2023   ->   YR
+-----------------------------------------------------------------------------
+
+. 
+.         * Create new variable names based on SeriesName
+.         gen varname = strtoname(substr(SeriesName, 1, 30)) //coverts to valid var name
+> s with underscores
+
+.         replace varname = lower(varname) //convert to lowercase 
+(166,656 real changes made)
+
+. 
+.         drop SeriesName
+
+. 
+.         * Reshape back to wide, making Seriesname the new variable names
+.         reshape wide YR, i(CountryName CountryCode Year) j(varname) string
+(j = deposit_interest_rate____ foreign_direct_investment__net gdp_growth__annual___ gdp_
+> per_capita_growth__annual_ general_government_final_consu gross_fixed_capital_formatio
+> n_ inflation__consumer_prices__an inflation__gdp_deflator__annua lending_interest_rate
+> ____ real_interest_rate____ trade____of_gdp_ unemployment__total____of_tota)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations          166,656   ->   13,888      
+Number of variables                   5   ->   15          
+j variable (12 values)          varname   ->   (dropped)
+xij variables:
+                                     YR   ->   YRdeposit_interest_rate____ YRforeign_dir
+> ect_investment__net ... YRunemployment__total____of_tota
+-----------------------------------------------------------------------------
+
+.         
+.         drop if Year < 2000
+(8,680 observations deleted)
+
+. 
+.         summarize
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+ CountryName |          0
+        Year |      5,208      2011.5    6.922851       2000       2023
+ CountryCode |          0
+YRdeposit_~_ |      3,071    5.961369    7.807685  -.4185307    203.375
+YRforeign_~t |      4,597    9.090425    62.58207  -1303.108   1709.827
+-------------+---------------------------------------------------------
+YRgdp_grow~_ |      4,945    3.341104    5.864925  -54.33615   86.82675
+YRgdp_per_~_ |      4,945     2.01438    5.787276  -55.22891   91.78137
+YRgeneral_~u |      4,095    17.30271    9.510166   2.013836    147.735
+YRgross_fi~_ |      3,976    22.84703    7.759569    1.09681   78.00092
+YRinflatio~n |      4,310    6.653549    19.86687  -16.85969   557.2018
+-------------+---------------------------------------------------------
+YRinflatio~a |      4,937    7.725998    43.53358  -28.76014   2630.123
+YRlending_~_ |      2,995    12.97552    10.41792         .5   170.2938
+YRreal_int~_ |      2,986    5.843136    10.09721  -81.13212   93.91508
+YRtrade___~_ |      4,286    90.64607    58.37281   2.473729   863.1951
+YRunemploy~a |      2,977    8.106909    6.256907         .1         57
+
+.         describe
+
+Contains data
+ Observations:         5,208                  
+    Variables:            15                  
+----------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------
+CountryName     str30   %30s                  Country Name
+Year            int     %10.0g                
+CountryCode     str3    %9s                   Country Code
+YRdeposit_int~_ double  %10.0g                deposit_interest_rate____ YR
+YRforeign_dir~t double  %10.0g                foreign_direct_investment__net YR
+YRgdp_growth_~_ double  %10.0g                gdp_growth__annual___ YR
+YRgdp_per_cap~_ double  %10.0g                gdp_per_capita_growth__annual_ YR
+YRgeneral_gov~u double  %10.0g                general_government_final_consu YR
+YRgross_fixed~_ double  %10.0g                gross_fixed_capital_formation_ YR
+YRinflation__~n double  %10.0g                inflation__consumer_prices__an YR
+YRinflation__~a double  %10.0g                inflation__gdp_deflator__annua YR
+YRlending_int~_ double  %10.0g                lending_interest_rate____ YR
+YRreal_intere~_ double  %10.0g                real_interest_rate____ YR
+YRtrade____of~_ double  %10.0g                trade____of_gdp_ YR
+YRunemploymen~a double  %10.0g                unemployment__total____of_tota YR
+----------------------------------------------------------------------------------------
+Sorted by: CountryName  CountryCode  Year
+     Note: Dataset has changed since last saved.
+
+. 
+.         *Remove the first two charcters from the variable names ("YR")
+.         foreach var of varlist YR* {
+  2.                 rename `var' `=substr("`var'", 3, .)'
+  3.         }
+
+. 
+.         *renaming  variables 
+.         rename CountryName country
+
+.         rename Year year
+
+.         rename CountryCode countrycode
+
+.         rename deposit_interest_rate____ deposit_interest_rate
+
+.         rename foreign_direct_investment__net foreign_direct_investment_net
+
+.         rename gdp_growth__annual___ gdp_growth
+
+.         rename gdp_per_capita_growth__annual_ gdp_per_capita_growth
+
+.         rename general_government_final_consu government_consumption
+
+.         rename  gross_fixed_capital_formation_  gross_fixed_capital
+
+.         rename inflation__consumer_prices__an inflation_consumer_prices
+
+.         rename inflation__gdp_deflator__annua inflation_gdp_deflator
+
+.         rename lending_interest_rate____ lending_interest_rate
+
+.         rename real_interest_rate____ real_interest_rate 
+
+.         rename trade____of_gdp_ trade_of_gdp
+
+.         rename unemployment__total____of_tota unemployment_total 
+
+.         
+. 
+. 
+. *******************
+. * Data Exploration*
+. *******************
+.         *summarize key variables
+.         summarize gdp_growth, detail
+
+                  gdp_growth__annual___ YR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      -14.277      -54.33615
+ 5%    -4.954806      -50.33852
+10%    -1.967948      -46.08212       Obs               4,945
+25%     1.192978      -36.65678       Sum of wgt.       4,945
+
+50%     3.528998                      Mean           3.341104
+                        Largest       Std. dev.      5.864925
+75%      5.88075       63.33459
+90%      8.17617       63.37988       Variance       34.39734
+95%      10.2083       75.06138       Skewness        .801345
+99%     17.83286       86.82675       Kurtosis       32.08188
+
+.         summarize gdp_per_capita, detail
+
+              gdp_per_capita_growth__annual_ YR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -14.69622      -55.22891
+ 5%    -6.002649      -49.12786
+10%    -3.213295      -48.42873       Obs               4,945
+25%    -.0518119      -38.53822       Sum of wgt.       4,945
+
+50%     2.127034                      Mean            2.01438
+                        Largest       Std. dev.      5.787276
+75%      4.37163       62.11102
+90%     6.930798       74.67453       Variance       33.49256
+95%     8.880554       77.08957       Skewness         1.2269
+99%     15.40394       91.78137       Kurtosis       38.63278
+
+.         summarize inflation_consumer_prices, detail
+
+              inflation__consumer_prices__an YR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -2.197568      -16.85969
+ 5%     -.417929      -10.06749
+10%     .3458999      -9.797647       Obs               4,310
+25%     1.620887      -9.616154       Sum of wgt.       4,310
+
+50%     3.532783                      Mean           6.653549
+                        Largest       Std. dev.      19.86687
+75%     7.092717       359.9366
+90%     12.23139       379.9996       Variance       394.6924
+95%     17.86973       513.9068       Skewness       16.28084
+99%     51.58732       557.2018       Kurtosis       348.4541
+
+.         summarize real_interest_rate, detail
+
+                  real_interest_rate____ YR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -21.6404      -81.13212
+ 5%     -7.20669      -77.56128
+10%    -2.543132      -73.54044       Obs               2,986
+25%     1.812918      -64.29515       Sum of wgt.       2,986
+
+50%     5.332329                      Mean           5.843136
+                        Largest       Std. dev.      10.09721
+75%     9.467941       54.67773
+90%     15.29814       57.62593       Variance       101.9537
+95%     20.21469        61.8826       Skewness      -.3209191
+99%      41.0461       93.91508       Kurtosis       16.11147
+
+. 
+.         *adding 1 to gdp growth and gdp per capita growth
+.         gen gdp_growth_adj = 1 + gdp_growth
+(263 missing values generated)
+
+.         gen gdp_per_capita_growth_adj=1+gdp_per_capita_growth
+(263 missing values generated)
+
+. 
+.         *taking the log of gdp growth and gdp per capita growth
+.         gen log_gdp_growth = log(gdp_growth_adj)
+(885 missing values generated)
+
+.         gen log_gdp_per_capita = log(gdp_per_capita_growth_adj)
+(1,174 missing values generated)
+
+. 
+.         *getting a summary of the log variables
+.         summarize log_gdp_growth, detail
+
+                       log_gdp_growth
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -1.506025      -9.731741
+ 5%     .0528509      -5.671152
+10%     .5776509      -5.102742       Obs               4,323
+25%     1.163897      -4.141861       Sum of wgt.       4,323
+
+50%     1.620856                      Mean           1.479587
+                        Largest       Std. dev.      .8406495
+75%     1.979348       4.164097
+90%     2.255795       4.164801       Variance       .7066916
+95%     2.454093       4.331541       Skewness      -2.290047
+99%      3.01861       4.475366       Kurtosis       17.59001
+
+.         summarize log_gdp_per_capita, detail
+
+                     log_gdp_per_capita
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -1.957436      -6.895665
+ 5%    -.4660853      -5.698337
+10%     .1037576      -5.518785       Obs               4,034
+25%     .8164129      -4.874182       Sum of wgt.       4,034
+
+50%     1.366345                      Mean            1.21142
+                        Largest       Std. dev.      .9345825
+75%     1.791101       4.144895
+90%     2.133159       4.326442       Variance       .8734445
+95%     2.356734       4.357856       Skewness      -1.634772
+99%     2.987122       4.530246       Kurtosis       9.633209
+
+. 
+.         replace log_gdp_growth = . if log_gdp_growth > 10
+(0 real changes made)
+
+. 
+.         *adding 1 and taking the log of inflation and interest rates
+.         gen inflation_adj = 1 + inflation_consumer_prices
+(898 missing values generated)
+
+.         generate log_inflation = log(inflation_adj)
+(1,021 missing values generated)
+
+.         
+.         gen real_interest_adj = 1 + real_interest_rate
+(2,222 missing values generated)
+
+.         gen real_interest_log = log(real_interest_adj)
+(2,614 missing values generated)
+
+.         
+.         
+.         
+.         *encode country so it can become a dummy var
+.         encode country, gen (country_encoded)
+
+. 
+. 
+.                 *generating graphs comparing gdp growth and gdp per capita growth to i
+> nflation and interest rates
+.                 
+.                 **gdp growth vs inflation**
+.         twoway (scatter log_gdp_growth log_inflation if inlist(country, "Norway", "Ger
+> many", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United States", "J
+> apan")) (lfit log_gdp_growth log_inflation if inlist(country, "Norway", "Germany", "Sw
+> itzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United States", "Japan")), t
+> itle("Nominal Inflation Rates vs Real GDP Growth (Devoloped Countries)") ///
+>         xtitle("Log of Nominal Inflation") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Inflation vs GDP growth(Developed).jpg", replace
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Inflation vs GDP
+    growth(Developed).jpg saved as JPG format
+
+.         
+. 
+. 
+.         twoway (scatter log_gdp_growth log_inflation if inlist(country, "India", "Nige
+> ria", "Bangladesh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")) (lfi
+> t log_gdp_growth log_inflation  if inlist(country, "India", "Nigeria", "Bangladesh", "
+> Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")), title("Nominal Inflation
+>  Rates vs Real GDP Growth (Developing Countries)") ///
+>         xtitle("Log of Nominal Inflation") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Inflation vs GDP growth (Developing Countries).jpg", repl
+> ace
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Inflation vs GDP
+    growth (Developing Countries).jpg saved as JPG format
+
+.         
+.         
+.         **gdp growth vs real interest rate***
+.                 twoway (scatter log_gdp_growth real_interest_log if inlist(country, "N
+> orway", "Germany", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United
+>  States", "Japan")) (lfit log_gdp_growth real_interest_log if inlist(country, "Norway"
+> , "Germany", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United State
+> s", "Japan")), title("Real Interest Rates vs Real GDP Growth (Developed Countries)") /
+> //
+>         xtitle("Log of Real Interest Rate") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Interest Rates vs GDP Growth(Developed).jpg", replace
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Interest Rates vs GDP
+    Growth(Developed).jpg saved as JPG format
+
+.         
+. 
+.         twoway (scatter log_gdp_growth real_interest_log if inlist(country, "India", "
+> Nigeria", "Bangladesh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")) 
+> (lfit log_gdp_growth real_interest_log  if inlist(country, "India", "Nigeria", "Bangla
+> desh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")), title("Real Inte
+> rest  Rates vs Real GDP Growth (Developing Countries)") ///
+>         xtitle("Log of Real Interest Rate") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Interest Rates vs GDP Growth(Developing).jpg", replace
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Interest Rates vs GDP
+    Growth(Developing).jpg saved as JPG format
+
+.         
+.         
+.         //create real interest lag variables 
+.         tsset country_encoded year 
+
+Panel variable: country_encoded (strongly balanced)
+ Time variable: year, 2000 to 2023
+         Delta: 1 unit
+
+.         //1 year behind
+.         gen real_interest_lag = L.real_interest_log
+(2,687 missing values generated)
+
+.         //2 years behind
+.         gen real_interest_lag2 = L2.real_interest_log
+(2,746 missing values generated)
+
+.         
+.         
+.         ***1 year lag in interest rates vs gdp growth ***
+.                 twoway (scatter log_gdp_growth real_interest_lag if inlist(country, "N
+> orway", "Germany", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United
+>  States", "Japan")) (lfit log_gdp_growth real_interest_lag if inlist(country, "Norway"
+> , "Germany", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United State
+> s", "Japan")), title("Real Interest Rates (1 Year Lag) vs Real GDP Growth (Developed C
+> ountries)") ///
+>         xtitle("Log of Real Interest Rate") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Interest Rates vs GDP Growth(Developed)-1yearlag.jpg", re
+> place
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Interest Rates vs GDP
+    Growth(Developed)-1yearlag.jpg saved as JPG format
+
+.         
+. 
+.         twoway (scatter log_gdp_growth real_interest_lag if inlist(country, "India", "
+> Nigeria", "Bangladesh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")) 
+> (lfit log_gdp_growth real_interest_lag  if inlist(country, "India", "Nigeria", "Bangla
+> desh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")), title("Real Inte
+> rest  Rates (1 Year Lag) vs Real GDP Growth (Developing Countries)") ///
+>         xtitle("Log of Real Interest Rate") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Interest Rates vs GDP Growth(Developing)-1yearlag.jpg", r
+> eplace
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Interest Rates vs GDP
+    Growth(Developing)-1yearlag.jpg saved as JPG format
+
+.         
+.         
+.         ***2 year lag in interest rates vs gdp growth ***
+.         twoway (scatter log_gdp_growth real_interest_lag2 if inlist(country, "Norway",
+>  "Germany", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United States
+> ", "Japan")) (lfit log_gdp_growth real_interest_lag2 if inlist(country, "Norway", "Ger
+> many", "Switzerland", "Denmark", "Iceland", "Hong Kong", "Canada", "United States", "J
+> apan")), title("Real Interest Rates (2 Year Lag) vs Real GDP Growth (Developed Countri
+> es)") ///
+>         xtitle("Log of Real Interest Rate") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Interest Rates vs GDP Growth(Developed)-2yearlag.jpg", re
+> place
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Interest Rates vs GDP
+    Growth(Developed)-2yearlag.jpg saved as JPG format
+
+.         
+. 
+.         twoway (scatter log_gdp_growth real_interest_lag2 if inlist(country, "India", 
+> "Nigeria", "Bangladesh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya"))
+>  (lfit log_gdp_growth real_interest_lag2  if inlist(country, "India", "Nigeria", "Bang
+> ladesh", "Pakistan", "Brazil", "Mexico", "Egypt", "Vietnam", "Libya")), title("Real In
+> terest  Rates (2 Year Lag) vs Real GDP Growth (Developing Countries)") ///
+>         xtitle("Log of Real Interest Rate") ///
+>         ytitle("Log of Real GDP Growth")
+
+.         graph export "Output/Interest Rates vs GDP Growth(Developing)-2yearlag.jpg", r
+> eplace
+file /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Output/Interest Rates vs GDP
+    Growth(Developing)-2yearlag.jpg saved as JPG format
+
+.         
+. 
+.         *checking for collinearity between the three key variables
+.         correlate log_gdp_growth log_inflation real_interest_log
+(obs=2,200)
+
+             | log_gd~h log_in~n real_~og
+-------------+---------------------------
+log_gdp_gr~h |   1.0000
+log_inflat~n |   0.1184   1.0000
+real_inte~og |   0.0161   0.0115   1.0000
+
+
+.         
+.         
+. 
+. 
+. **********************
+. * Regression Analysis*
+. **********************
+. 
+.         *correlation between the thre real interest rates
+.         *deposit and lending have a close relation ship therefore only one is needed f
+> or the regression 
+.         corr deposit_ lending_ real_interest_rate
+(obs=2,763)
+
+             | deposi~e lendin~e real_i~e
+-------------+---------------------------
+deposit_in~e |   1.0000
+lending_in~e |   0.7372   1.0000
+real_inter~e |   0.0821   0.2919   1.0000
+
+
+.         drop lending_
+
+.         
+.         
+.         *correlation between both the inflations
+.         *inflation_consumer prices are needed only
+.         corr inflation_consumer_prices inflation_gdp_deflator
+(obs=4,268)
+
+             | inflat~s inflat~r
+-------------+------------------
+inflation_~s |   1.0000
+inflation_~r |   0.6910   1.0000
+
+
+.         
+.         *correlation between both gdp variables there is a clsoe relationship therefor
+> e gdp growth is used
+.         corr log_gdp_growth log_gdp_per_capita
+(obs=4,010)
+
+             | log_gd~h log_gd~a
+-------------+------------------
+log_gdp_gr~h |   1.0000
+log_gdp_pe~a |   0.7628   1.0000
+
+
+. 
+.         
+.         ***Regression using gdp growth as a dependent variables****
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net government_consumption gross_fixed_capital trade_of_gdp unemp
+> loyment_total
+
+      Source |       SS           df       MS      Number of obs   =     1,184
+-------------+----------------------------------   F(8, 1175)      =     12.25
+       Model |  48.2691969         8  6.03364961   Prob > F        =    0.0000
+    Residual |  578.922355     1,175  .492699876   R-squared       =    0.0770
+-------------+----------------------------------   Adj R-squared   =    0.0707
+       Total |  627.191552     1,183  .530170373   Root MSE        =    .70193
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0471856   .0281713     1.67   0.094    -.0080861    .1024572
+    real_interest_log |  -.0175242   .0244872    -0.72   0.474    -.0655677    .0305194
+deposit_interest_rate |   .0084429   .0063221     1.34   0.182    -.0039609    .0208468
+foreign_direct_inve~t |   .0110103   .0031638     3.48   0.001      .004803    .0172176
+government_consumpt~n |  -.0245024   .0044081    -5.56   0.000    -.0331512   -.0158537
+  gross_fixed_capital |   .0157032   .0028957     5.42   0.000     .0100218    .0213846
+         trade_of_gdp |   -.000395   .0004108    -0.96   0.337    -.0012011    .0004111
+   unemployment_total |  -.0019603   .0033669    -0.58   0.561    -.0085661    .0046455
+                _cons |   1.417791   .1230088    11.53   0.000     1.176449    1.659132
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg1.xml", replace
+Output/Reg1.xml
+dir : seeout
+
+.                 
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net government_consumption gross_fixed_capital trade_of_gdp unemp
+> loyment_total i.year
+
+      Source |       SS           df       MS      Number of obs   =     1,184
+-------------+----------------------------------   F(31, 1152)     =      7.87
+       Model |   109.66521        31  3.53758743   Prob > F        =    0.0000
+    Residual |  517.526341     1,152  .449241616   R-squared       =    0.1749
+-------------+----------------------------------   Adj R-squared   =    0.1526
+       Total |  627.191552     1,183  .530170373   Root MSE        =    .67025
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0179198   .0285223     0.63   0.530    -.0380416    .0738813
+    real_interest_log |   .0170141   .0239154     0.71   0.477    -.0299085    .0639367
+deposit_interest_rate |   .0089238   .0062836     1.42   0.156    -.0034048    .0212525
+foreign_direct_inve~t |   .0086793   .0030804     2.82   0.005     .0026356    .0147231
+government_consumpt~n |  -.0242286   .0042535    -5.70   0.000    -.0325741   -.0158831
+  gross_fixed_capital |   .0182846   .0028019     6.53   0.000     .0127873    .0237819
+         trade_of_gdp |  -.0003973   .0003946    -1.01   0.314    -.0011714    .0003769
+   unemployment_total |  -.0034496   .0032309    -1.07   0.286    -.0097887    .0028895
+                      |
+                 year |
+                2001  |  -.3628871   .1531364    -2.37   0.018    -.6633446   -.0624295
+                2002  |  -.1424818   .1507668    -0.95   0.345    -.4382901    .1533265
+                2003  |  -.0461968   .1515436    -0.30   0.761    -.3435292    .2511355
+                2004  |   .1993243   .1507754     1.32   0.186    -.0965008    .4951494
+                2005  |   .1136595   .1479053     0.77   0.442    -.1765346    .4038535
+                2006  |   .0232463   .1489011     0.16   0.876    -.2689013     .315394
+                2007  |   .0951858   .1500581     0.63   0.526     -.199232    .3896036
+                2008  |  -.2143104   .1594165    -1.34   0.179    -.5270898    .0984689
+                2009  |  -.6871785   .1594239    -4.31   0.000    -.9999724   -.3743847
+                2010  |  -.0148294    .149996    -0.10   0.921    -.3091253    .2794665
+                2011  |  -.1740678   .1500549    -1.16   0.246    -.4684793    .1203436
+                2012  |  -.4636306   .1448452    -3.20   0.001    -.7478206   -.1794407
+                2013  |  -.2571666   .1448896    -1.77   0.076    -.5414436    .0271104
+                2014  |  -.2452402   .1424539    -1.72   0.085    -.5247383     .034258
+                2015  |  -.2294161   .1471078    -1.56   0.119    -.5180453    .0592132
+                2016  |  -.2826806   .1469683    -1.92   0.055    -.5710362    .0056749
+                2017  |  -.1443677   .1468195    -0.98   0.326    -.4324313    .1436958
+                2018  |   -.130752    .149739    -0.87   0.383    -.4245437    .1630398
+                2019  |  -.3406855   .1477816    -2.31   0.021    -.6306368   -.0507341
+                2020  |  -1.351387   .2665848    -5.07   0.000    -1.874433   -.8283409
+                2021  |   .2756131   .1667401     1.65   0.099    -.0515351    .6027614
+                2022  |   .0100564   .1910105     0.05   0.958    -.3647111    .3848238
+                2023  |  -.5006757   .1816296    -2.76   0.006    -.8570376   -.1443138
+                      |
+                _cons |   1.519858   .1712881     8.87   0.000     1.183786    1.855929
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg2.xml", replace
+Output/Reg2.xml
+dir : seeout
+
+. 
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net government_consumption gross_fixed_capital trade_of_gdp unemp
+> loyment_total i.year i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     1,184
+-------------+----------------------------------   F(142, 1041)    =      5.07
+       Model |  256.547647       142  1.80667357   Prob > F        =    0.0000
+    Residual |  370.643904     1,041  .356046018   R-squared       =    0.4090
+-------------+----------------------------------   Adj R-squared   =    0.3284
+       Total |  627.191552     1,183  .530170373   Root MSE        =     .5967
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0214029   .0331035     0.65   0.518    -.0435542    .0863601
+    real_interest_log |   .0014675   .0299601     0.05   0.961    -.0573216    .0602567
+deposit_interest_rate |  -.0408166   .0086242    -4.73   0.000    -.0577393   -.0238938
+foreign_direct_inve~t |   .0129256   .0034786     3.72   0.000     .0060996    .0197515
+government_consumpt~n |  -.0268705   .0108931    -2.47   0.014    -.0482454   -.0054956
+  gross_fixed_capital |   .0111877   .0049063     2.28   0.023     .0015604     .020815
+         trade_of_gdp |  -.0003479   .0014404    -0.24   0.809    -.0031742    .0024784
+   unemployment_total |   -.013957   .0084353    -1.65   0.098    -.0305091    .0025951
+                      |
+                 year |
+                2001  |  -.4411191   .1377011    -3.20   0.001    -.7113224   -.1709157
+                2002  |  -.3019929   .1380782    -2.19   0.029    -.5729362   -.0310496
+                2003  |  -.2182245   .1379853    -1.58   0.114    -.4889855    .0525365
+                2004  |   .0016345   .1399605     0.01   0.991    -.2730025    .2762714
+                2005  |  -.1681552   .1377224    -1.22   0.222    -.4384004      .10209
+                2006  |  -.2419913   .1384618    -1.75   0.081    -.5136873    .0297048
+                2007  |  -.1643285   .1406715    -1.17   0.243    -.4403606    .1117036
+                2008  |  -.4118526   .1489223    -2.77   0.006    -.7040748   -.1196305
+                2009  |  -1.071198   .1516829    -7.06   0.000    -1.368837   -.7735593
+                2010  |   -.319327    .141451    -2.26   0.024    -.5968885   -.0417655
+                2011  |   -.453867   .1421456    -3.19   0.001    -.7327915   -.1749426
+                2012  |  -.8726834   .1384445    -6.30   0.000    -1.144345   -.6010213
+                2013  |  -.6196588   .1372745    -4.51   0.000    -.8890251   -.3502924
+                2014  |   -.624704   .1368279    -4.57   0.000    -.8931939    -.356214
+                2015  |  -.6083672   .1412041    -4.31   0.000    -.8854443     -.33129
+                2016  |  -.6839495   .1420355    -4.82   0.000    -.9626581   -.4052409
+                2017  |  -.5599701   .1411451    -3.97   0.000    -.8369315   -.2830087
+                2018  |  -.5713318   .1446226    -3.95   0.000    -.8551169   -.2875466
+                2019  |  -.7899036   .1432584    -5.51   0.000    -1.071012   -.5087954
+                2020  |    -1.8589   .2522538    -7.37   0.000    -2.353884   -1.363916
+                2021  |  -.2278739   .1634174    -1.39   0.163     -.548539    .0927911
+                2022  |  -.3660005   .1817209    -2.01   0.044    -.7225816   -.0094194
+                2023  |  -.8395429   .1724433    -4.87   0.000    -1.177919   -.5011669
+                      |
+      country_encoded |
+             Algeria  |   .0975929   .2435048     0.40   0.689    -.3802233    .5754091
+              Angola  |  -.2147912   .3074935    -0.70   0.485     -.818169    .3885865
+             Armenia  |   .6047837   .2209175     2.74   0.006     .1712892    1.038278
+           Australia  |  -.1354293   .2261723    -0.60   0.549    -.5792349    .3083763
+          Azerbaijan  |   .3226272   .2138721     1.51   0.132    -.0970423    .7422966
+        Bahamas, The  |   -.914826   .2137239    -4.28   0.000    -1.334205   -.4954473
+             Bahrain  |   .2574602   .3924722     0.66   0.512    -.5126667    1.027587
+          Bangladesh  |   .1654379   .2673565     0.62   0.536    -.3591813    .6900571
+             Belarus  |   -.041268   .3267676    -0.13   0.900    -.6824662    .5999302
+              Belize  |   .0824448   .2605045     0.32   0.752     -.428729    .5936185
+               Benin  |    .101906   .3916269     0.26   0.795    -.6665622    .8703741
+              Bhutan  |   .2141147   .2704715     0.79   0.429    -.3166168    .7448461
+             Bolivia  |   .2026734   .2271958     0.89   0.373    -.2431405    .6484872
+Bosnia and Herzego..  |  -.0057972    .269019    -0.02   0.983    -.5336784     .522084
+            Botswana  |   .5259633   .3173017     1.66   0.098    -.0966606    1.148587
+              Brazil  |    .233814   .2423128     0.96   0.335    -.2416631    .7092911
+   Brunei Darussalam  |   .2763094   .4148807     0.67   0.506    -.5377884    1.090407
+            Bulgaria  |  -.0876917     .21699    -0.40   0.686    -.5134792    .3380959
+        Burkina Faso  |   .5332854   .3529836     1.51   0.131    -.1593549    1.225926
+              Canada  |  -.3443354   .2354817    -1.46   0.144    -.8064083    .1177375
+               Chile  |  -.0602609   .2120831    -0.28   0.776      -.47642    .3558983
+               China  |   .5319605   .2298743     2.31   0.021     .0808907    .9830303
+            Colombia  |   .1993026   .2042087     0.98   0.329    -.2014049    .6000101
+             Comoros  |  -.9594781   .6295867    -1.52   0.128    -2.194882    .2759256
+    Congo, Dem. Rep.  |   .9194584    .630035     1.46   0.145    -.3168249    2.155742
+          Costa Rica  |   .1297727   .2036499     0.64   0.524    -.2698384    .5293838
+       Cote d'Ivoire  |   .7344443   .4577126     1.60   0.109    -.1637002    1.632589
+             Croatia  |  -.3537597   .2459852    -1.44   0.151     -.836443    .1289235
+             Czechia  |  -.3081639   .2324691    -1.33   0.185    -.7643254    .1479976
+  Dominican Republic  |   .3258579    .200048     1.63   0.104    -.0666853     .718401
+    Egypt, Arab Rep.  |    .308436   .2104484     1.47   0.143    -.1045154    .7213875
+                Fiji  |  -.5719274   .2878798    -1.99   0.047    -1.136818   -.0070365
+         Gambia, The  |   .6732863   .3840411     1.75   0.080    -.0802967    1.426869
+             Georgia  |   .6859968    .208893     3.28   0.001     .2760975    1.095896
+           Guatemala  |   .0260699   .2344136     0.11   0.911    -.4339072     .486047
+              Guyana  |  -.4985531   .6618681    -0.75   0.451    -1.797301    .8001946
+               Haiti  |  -.3637812    .458642    -0.79   0.428    -1.263749     .536187
+            Honduras  |   .3334844   .2166822     1.54   0.124    -.0916993    .7586682
+Hong Kong SAR, China  |  -.4571221   .4900125    -0.93   0.351    -1.418647    .5044027
+             Hungary  |  -.2986566    .258275    -1.16   0.248    -.8054556    .2081424
+           Indonesia  |   .2516626    .207172     1.21   0.225    -.1548596    .6581849
+  Iran, Islamic Rep.  |   .7002591   .3435244     2.04   0.042     .0261799    1.374338
+                Iraq  |   1.267292   .3853165     3.29   0.001     .5112069    2.023378
+              Israel  |   .3324126   .2922768     1.14   0.256    -.2411063    .9059315
+             Jamaica  |  -.7942397   .2028425    -3.92   0.000    -1.192266   -.3962129
+               Japan  |  -.8087458   .2516102    -3.21   0.001    -1.302467   -.3150248
+              Jordan  |   .2474336    .218386     1.13   0.257    -.1810933    .6759606
+               Kenya  |   .5199452    .346333     1.50   0.134    -.1596451    1.199536
+         Korea, Rep.  |  -.1538157   .2025767    -0.76   0.448     -.551321    .2436896
+              Kosovo  |   .4318067   .3007305     1.44   0.151    -.1583004    1.021914
+              Kuwait  |  -.4813351   .4075651    -1.18   0.238    -1.281078    .3184076
+     Kyrgyz Republic  |  -.0315183   .2139154    -0.15   0.883    -.4512728    .3882362
+             Lao PDR  |   .1504688   .4582619     0.33   0.743    -.7487535    1.049691
+             Lebanon  |   1.438439   .6328416     2.27   0.023     .1966484    2.680229
+             Lesotho  |   1.015216   .5679564     1.79   0.074    -.0992544    2.129686
+               Libya  |   3.851858    .640166     6.02   0.000     2.595695    5.108021
+    Macao SAR, China  |   .1028641    .267623     0.38   0.701    -.4222778     .628006
+          Madagascar  |   .2902304   .3045022     0.95   0.341    -.3072776    .8877384
+            Malaysia  |    .162393    .254113     0.64   0.523     -.336239    .6610251
+            Maldives  |   .6550673    .398077     1.65   0.100    -.1260575    1.436192
+                Mali  |   .5157397   .2987569     1.73   0.085    -.0704946    1.101974
+          Mauritania  |   .3785889   .4472774     0.85   0.398    -.4990792    1.256257
+           Mauritius  |   .2499143   .2063114     1.21   0.226    -.1549194    .6547479
+              Mexico  |  -.6611031   .2107301    -3.14   0.002    -1.074607    -.247599
+             Moldova  |   .3042331   .2308299     1.32   0.188    -.1487119    .7571781
+            Mongolia  |   .6379495   .2287266     2.79   0.005     .1891318    1.086767
+          Montenegro  |   .2995573   .2483308     1.21   0.228    -.1877287    .7868432
+             Namibia  |   .5402168   .3254527     1.66   0.097    -.0984014    1.178835
+         Netherlands  |  -1.161246   .2924294    -3.97   0.000    -1.735065   -.5874279
+         New Zealand  |  -.0354675   .2306072    -0.15   0.878    -.4879755    .4170405
+           Nicaragua  |   .1212029   .2548636     0.48   0.634     -.378902    .6213078
+               Niger  |    .551175   .3299471     1.67   0.095    -.0962621    1.198612
+     North Macedonia  |   .2134113   .2485383     0.86   0.391    -.2742818    .7011044
+              Norway  |  -.3784513   .3183785    -1.19   0.235    -1.003188    .2462855
+                Oman  |   .5526493   .6433848     0.86   0.391    -.7098297    1.815128
+            Pakistan  |   .1979698   .2545362     0.78   0.437    -.3014928    .6974323
+              Panama  |   .0812747    .282494     0.29   0.774    -.4730478    .6355972
+            Paraguay  |  -.4644547   .2069437    -2.24   0.025     -.870529   -.0583805
+                Peru  |   .0653987   .2114553     0.31   0.757    -.3495285    .4803258
+         Philippines  |   .2237804   .2125415     1.05   0.293    -.1932781    .6408389
+             Romania  |   .3143305   .2181897     1.44   0.150    -.1138112    .7424722
+  Russian Federation  |   .0137091   .2707469     0.05   0.960    -.5175627    .5449809
+              Rwanda  |    1.03338   .2632374     3.93   0.000     .5168441    1.549917
+               Samoa  |   -.596182   .3747487    -1.59   0.112    -1.331531    .1391669
+             Senegal  |   .2956084   .3145849     0.94   0.348    -.3216845    .9129012
+              Serbia  |   .0007328   .6360682     0.00   0.999    -1.247389    1.248855
+          Seychelles  |   .6281369   .3521999     1.78   0.075    -.0629658     1.31924
+        Sierra Leone  |   .1294795   .4684467     0.28   0.782     -.789728    1.048687
+           Singapore  |  -.2168346   .4642368    -0.47   0.641    -1.127781     .694112
+     Solomon Islands  |   .7437353   .6684412     1.11   0.266    -.5679104    2.055381
+        South Africa  |   .2808539   .2290496     1.23   0.220    -.1685976    .7303055
+           Sri Lanka  |   .1868678   .2269976     0.82   0.411    -.2585572    .6322928
+            Suriname  |   .2979066   .4548174     0.66   0.513    -.5945568     1.19037
+              Sweden  |    -.23923    .319589    -0.75   0.454    -.8663421     .387882
+         Switzerland  |  -.5219321   .2372994    -2.20   0.028    -.9875719   -.0562924
+          Tajikistan  |   .5878851   .3549409     1.66   0.098    -.1085961    1.284366
+            Tanzania  |   .4378055   .2557755     1.71   0.087    -.0640887    .9396998
+            Thailand  |   -.276398   .2336351    -1.18   0.237    -.7348475    .1820514
+         Timor-Leste  |   .7833549   .8135642     0.96   0.336    -.8130578    2.379768
+                Togo  |   .2443228   .3511749     0.70   0.487    -.4447685    .9334141
+               Tonga  |  -.4656597   .4054433    -1.15   0.251    -1.261239    .3299196
+              Uganda  |   .4328205    .270851     1.60   0.110    -.0986557    .9642967
+             Ukraine  |   .4951318   .2446261     2.02   0.043     .0151154    .9751483
+             Uruguay  |   .1417989   .2341911     0.61   0.545    -.3177416    .6013394
+          Uzbekistan  |    1.14985   .3125286     3.68   0.000     .5365921    1.763108
+             Vanuatu  |   .2577747   .6298428     0.41   0.682    -.9781316    1.493681
+       Venezuela, RB  |   1.168375   .6305618     1.85   0.064    -.0689416    2.405692
+            Viet Nam  |   .3344914   .2355575     1.42   0.156    -.1277303     .796713
+  West Bank and Gaza  |   .1350484   .2639127     0.51   0.609     -.382813    .6529098
+         Yemen, Rep.  |   .6091275   .2972451     2.05   0.041     .0258596    1.192395
+              Zambia  |   .2977807   .2851543     1.04   0.297     -.261762    .8573233
+                      |
+                _cons |   2.312815    .315637     7.33   0.000     1.693458    2.932173
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg3.xml", replace
+Output/Reg3.xml
+dir : seeout
+
+.         
+.                 reg log_gdp_growth log_inflation real_interest_log deposit_interest_ra
+> te foreign_direct_investment_net government_consumption gross_fixed_capital trade_of_g
+> dp i.year i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     1,613
+-------------+----------------------------------   F(144, 1468)    =      5.50
+       Model |  310.866953       144  2.15879829   Prob > F        =    0.0000
+    Residual |  575.798577     1,468  .392233363   R-squared       =    0.3506
+-------------+----------------------------------   Adj R-squared   =    0.2869
+       Total |   886.66553     1,612  .550040651   Root MSE        =    .62629
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |  -.0059495   .0288657    -0.21   0.837     -.062572    .0506729
+    real_interest_log |  -.0004052   .0241332    -0.02   0.987    -.0477443     .046934
+deposit_interest_rate |  -.0323383   .0075584    -4.28   0.000    -.0471646   -.0175119
+foreign_direct_inve~t |   .0100829   .0032927     3.06   0.002     .0036241    .0165418
+government_consumpt~n |  -.0226837    .007265    -3.12   0.002    -.0369346   -.0084328
+  gross_fixed_capital |   .0112783   .0038424     2.94   0.003     .0037411    .0188155
+         trade_of_gdp |   .0025488   .0013002     1.96   0.050    -1.61e-06    .0050992
+                      |
+                 year |
+                2001  |  -.3654844   .1209154    -3.02   0.003    -.6026698    -.128299
+                2002  |  -.2888953   .1211678    -2.38   0.017    -.5265757   -.0512148
+                2003  |  -.1170953   .1211227    -0.97   0.334    -.3546873    .1204967
+                2004  |   .0416866   .1225916     0.34   0.734    -.1987867    .2821599
+                2005  |  -.0776961   .1210438    -0.64   0.521    -.3151333     .159741
+                2006  |  -.1494912   .1197232    -1.25   0.212    -.3843379    .0853555
+                2007  |  -.1292684   .1206175    -1.07   0.284    -.3658694    .1073327
+                2008  |   -.343648   .1288303    -2.67   0.008     -.596359   -.0909369
+                2009  |  -.8532325   .1280811    -6.66   0.000    -1.104474    -.601991
+                2010  |  -.1853229   .1216195    -1.52   0.128    -.4238895    .0532437
+                2011  |  -.3642055   .1234409    -2.95   0.003     -.606345   -.1220661
+                2012  |  -.6722826   .1192913    -5.64   0.000    -.9062821   -.4382831
+                2013  |  -.4581825   .1178377    -3.89   0.000    -.6893307   -.2270343
+                2014  |  -.4840534   .1192377    -4.06   0.000    -.7179478    -.250159
+                2015  |  -.5214687   .1208348    -4.32   0.000     -.758496   -.2844414
+                2016  |  -.4931866   .1218154    -4.05   0.000    -.7321374   -.2542357
+                2017  |  -.4078242    .122026    -3.34   0.001    -.6471882   -.1684602
+                2018  |  -.4938483   .1246878    -3.96   0.000    -.7384335   -.2492631
+                2019  |  -.6519401    .124773    -5.23   0.000    -.8966924   -.4071878
+                2020  |  -1.228839   .1956738    -6.28   0.000    -1.612669   -.8450091
+                2021  |  -.0567819   .1368257    -0.41   0.678    -.3251766    .2116127
+                2022  |   -.145015   .1495296    -0.97   0.332    -.4383295    .1482995
+                2023  |  -.5195772   .1401284    -3.71   0.000    -.7944504    -.244704
+                      |
+      country_encoded |
+             Algeria  |  -.0197473   .2237834    -0.09   0.930    -.4587167    .4192221
+              Angola  |   .2154548   .2291036     0.94   0.347    -.2339505    .6648602
+             Armenia  |   .6819853    .194806     3.50   0.000     .2998575    1.064113
+           Australia  |   .0516054   .2084237     0.25   0.804    -.3572347    .4604454
+          Azerbaijan  |   .3365739   .2087473     1.61   0.107    -.0729008    .7460487
+        Bahamas, The  |   -.633015    .204676    -3.09   0.002    -1.034504   -.2315264
+             Bahrain  |   .0409652   .2701015     0.15   0.879    -.4888609    .5707913
+          Bangladesh  |   .5027247   .2001123     2.51   0.012     .1101882    .8952612
+             Belarus  |  -.1742281    .325455    -0.54   0.592    -.8126345    .4641783
+              Belize  |   .0955212    .211854     0.45   0.652    -.3200476    .5110901
+               Benin  |   .3990602   .2174572     1.84   0.067    -.0274998    .8256202
+              Bhutan  |   .2636452   .2286312     1.15   0.249    -.1848336     .712124
+             Bolivia  |   .3120647   .2023348     1.54   0.123    -.0848314    .7089607
+Bosnia and Herzego..  |   -.256918   .2489585    -1.03   0.302    -.7452702    .2314342
+            Botswana  |   .3619645   .2372212     1.53   0.127    -.1033642    .8272932
+              Brazil  |   .3741805   .2243888     1.67   0.096    -.0659764    .8143373
+   Brunei Darussalam  |  -.4226138   .2921247    -1.45   0.148    -.9956402    .1504125
+            Bulgaria  |  -.1252771   .2142182    -0.58   0.559    -.5454835    .2949293
+        Burkina Faso  |   .7666598   .2279278     3.36   0.001     .3195608    1.213759
+              Canada  |  -.2382966   .2195529    -1.09   0.278    -.6689675    .1923743
+               Chile  |    .057397   .2132985     0.27   0.788    -.3610053    .4757993
+               China  |   .6213927   .2067946     3.00   0.003     .2157482    1.027037
+            Colombia  |    .316145   .2019817     1.57   0.118    -.0800585    .7123485
+             Comoros  |  -.1267984   .2370382    -0.53   0.593    -.5917682    .3381713
+    Congo, Dem. Rep.  |   .6604153   .2481648     2.66   0.008     .1736199    1.147211
+          Costa Rica  |   .1776907   .1958309     0.91   0.364    -.2064475     .561829
+       Cote d'Ivoire  |   .8748131   .3908107     2.24   0.025     .1082062     1.64142
+             Croatia  |  -.3599814   .2405575    -1.50   0.135    -.8318545    .1118917
+             Czechia  |  -.3607388   .2169625    -1.66   0.097    -.7863283    .0648508
+  Dominican Republic  |   .4415863   .1956697     2.26   0.024     .0577642    .8254084
+    Egypt, Arab Rep.  |   .4118628   .2076236     1.98   0.047     .0045922    .8191335
+                Fiji  |  -.4590023   .2209301    -2.08   0.038    -.8923747   -.0256299
+         Gambia, The  |   .4365091   .2164464     2.02   0.044     .0119319    .8610862
+             Georgia  |   .6272864   .2058256     3.05   0.002     .2235427     1.03103
+           Guatemala  |   .1428591   .1979447     0.72   0.471    -.2454255    .5311438
+       Guinea-Bissau  |   .4535692   .3199961     1.42   0.157    -.1741291    1.081267
+              Guyana  |  -1.146476   .3953585    -2.90   0.004    -1.922004   -.3709482
+               Haiti  |  -.0171357   .2403444    -0.07   0.943    -.4885908    .4543195
+            Honduras  |   .2919926   .2042022     1.43   0.153    -.1085667    .6925518
+Hong Kong SAR, China  |  -1.120256   .4549571    -2.46   0.014    -2.012691   -.2278206
+             Hungary  |  -.4431234   .2400653    -1.85   0.065     -.914031    .0277841
+           Indonesia  |   .4104259    .200484     2.05   0.041     .0171602    .8036916
+  Iran, Islamic Rep.  |   .6982698   .3541443     1.97   0.049     .0035869    1.392953
+                Iraq  |   .9886962   .3010178     3.28   0.001     .3982254    1.579167
+              Israel  |   .4285998   .2761149     1.55   0.121     -.113022    .9702216
+             Jamaica  |  -.7817719   .2056001    -3.80   0.000    -1.185073   -.3784705
+               Japan  |  -.5861364   .2293675    -2.56   0.011    -1.036059   -.1362135
+              Jordan  |   .1038038   .2130072     0.49   0.626    -.3140271    .5216347
+               Kenya  |   .3176196   .2013498     1.58   0.115    -.0773443    .7125836
+         Korea, Rep.  |  -.0790107   .1888887    -0.42   0.676    -.4495313    .2915099
+              Kosovo  |   .1493869   .2492754     0.60   0.549    -.3395871    .6383609
+              Kuwait  |  -.3315775   .3260191    -1.02   0.309    -.9710905    .3079356
+     Kyrgyz Republic  |  -.0203062   .2025322    -0.10   0.920    -.4175894    .3769771
+             Lao PDR  |   .4053734   .2349957     1.73   0.085    -.0555897    .8663366
+             Lebanon  |   .0193481   .2625625     0.07   0.941    -.4956896    .5343857
+             Lesotho  |   .3391569   .3183027     1.07   0.287    -.2852196    .9635334
+               Libya  |   1.884666   .4739262     3.98   0.000     .9550213    2.814311
+    Macao SAR, China  |    .489174   .2476778     1.98   0.048     .0033338    .9750143
+          Madagascar  |   .5206103   .2155334     2.42   0.016      .097824    .9433966
+            Malaysia  |   .0464394    .237441     0.20   0.845    -.4193203    .5121992
+            Maldives  |   .5324373   .2703102     1.97   0.049     .0022018    1.062673
+                Mali  |   .2565933   .2513396     1.02   0.307    -.2364298    .7496164
+          Mauritania  |  -.2415897   .2139523    -1.13   0.259    -.6612745     .178095
+           Mauritius  |   .2020403   .2008196     1.01   0.315    -.1918836    .5959642
+              Mexico  |  -.4721937   .1975885    -2.39   0.017    -.8597796   -.0846078
+             Moldova  |   .2900711   .2114124     1.37   0.170    -.1246315    .7047736
+            Mongolia  |   .5028643   .2124388     2.37   0.018     .0861484    .9195802
+          Montenegro  |   .1302681   .2462445     0.53   0.597    -.3527604    .6132967
+             Namibia  |   .0880585   .2253295     0.39   0.696    -.3539436    .5300605
+         Netherlands  |  -1.139122   .2601059    -4.38   0.000    -1.649341   -.6289035
+         New Zealand  |   .0826483   .2140126     0.39   0.699    -.3371548    .5024514
+           Nicaragua  |   .1767377   .2318814     0.76   0.446    -.2781164    .6315919
+               Niger  |   .6499652   .2438183     2.67   0.008     .1716958    1.128235
+     North Macedonia  |  -.1565308   .2188442    -0.72   0.475    -.5858116    .2727499
+              Norway  |  -.3270711   .3038209    -1.08   0.282    -.9230405    .2688983
+                Oman  |   .0776194   .2595744     0.30   0.765    -.4315569    .5867956
+            Pakistan  |   .4773409   .2289878     2.08   0.037     .0281627    .9265191
+              Panama  |  -.0335857   .2883184    -0.12   0.907    -.5991457    .5319744
+    Papua New Guinea  |  -1.100664   .3545264    -3.10   0.002    -1.796096   -.4052312
+            Paraguay  |  -.3791313   .1983266    -1.91   0.056     -.768165    .0099024
+                Peru  |   .2738284   .1957759     1.40   0.162    -.1102019    .6578588
+         Philippines  |   .3634151   .1978764     1.84   0.066    -.0247355    .7515658
+             Romania  |   .3980649   .2107142     1.89   0.059    -.0152682     .811398
+  Russian Federation  |   .1440608   .2623632     0.55   0.583    -.3705859    .6587076
+              Rwanda  |   1.035117   .2017904     5.13   0.000     .6392888    1.430945
+               Samoa  |  -.5238764   .2410495    -2.17   0.030    -.9967147   -.0510382
+             Senegal  |    .342128   .2559632     1.34   0.182    -.1599646    .8442206
+              Serbia  |  -.1821651   .6557431    -0.28   0.781    -1.468458    1.104128
+          Seychelles  |   .2159246   .2830876     0.76   0.446    -.3393747    .7712238
+        Sierra Leone  |   .7778192   .2387441     3.26   0.001     .3095033    1.246135
+           Singapore  |  -.8707815    .428387    -2.03   0.042    -1.711097   -.0304656
+     Solomon Islands  |   .3529848   .2712029     1.30   0.193    -.1790018    .8849714
+        South Africa  |   .1016755   .2095541     0.49   0.628    -.3093819     .512733
+           Sri Lanka  |   .3214536   .2246923     1.43   0.153    -.1192986    .7622058
+            Suriname  |   .1340645   .3953125     0.34   0.735    -.6413732    .9095021
+              Sweden  |  -.1421566   .2958494    -0.48   0.631    -.7224892    .4381761
+         Switzerland  |  -.5943178   .2345229    -2.53   0.011    -1.054353   -.1342821
+          Tajikistan  |    .675227   .2363494     2.86   0.004     .2116085    1.138845
+            Tanzania  |   .5776107   .2016449     2.86   0.004     .1820678    .9731536
+            Thailand  |   -.281774   .2114148    -1.33   0.183    -.6964814    .1329334
+         Timor-Leste  |   1.542569   .4703702     3.28   0.001     .6198995    2.465238
+                Togo  |   .6052309    .246431     2.46   0.014     .1218365    1.088625
+               Tonga  |  -.3468926   .2618371    -1.32   0.185    -.8605074    .1667221
+              Uganda  |   .6821801   .2101377     3.25   0.001      .269978    1.094382
+             Ukraine  |   .5133399     .23584     2.18   0.030     .0507206    .9759592
+             Uruguay  |   .2634153   .2343689     1.12   0.261    -.1963182    .7231489
+          Uzbekistan  |   1.064675     .28149     3.78   0.000     .5125097    1.616841
+             Vanuatu  |   -.191567   .2798977    -0.68   0.494    -.7406091    .3574751
+       Venezuela, RB  |   1.198246   .6523885     1.84   0.066    -.0814669    2.477959
+            Viet Nam  |   .2340047     .22006     1.06   0.288    -.1976608    .6656702
+  West Bank and Gaza  |  -.0349528   .2420077    -0.14   0.885    -.5096706     .439765
+         Yemen, Rep.  |   .5729304   .2493193     2.30   0.022     .0838703    1.061991
+              Zambia  |   .3796824   .2441489     1.56   0.120    -.0992356    .8586004
+            Zimbabwe  |   .5758971   .6508598     0.88   0.376    -.7008173    1.852612
+                      |
+                _cons |    1.75894   .2353949     7.47   0.000     1.297193    2.220686
+---------------------------------------------------------------------------------------
+
+.                 outreg2 using "Output/Reg4.xml", replace
+Output/Reg4.xml
+dir : seeout
+
+.         
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net government_consumption gross_fixed_capital i.year i.country_e
+> ncoded
+
+      Source |       SS           df       MS      Number of obs   =     1,613
+-------------+----------------------------------   F(143, 1469)    =      5.50
+       Model |  309.359626       143  2.16335403   Prob > F        =    0.0000
+    Residual |  577.305904     1,469  .392992446   R-squared       =    0.3489
+-------------+----------------------------------   Adj R-squared   =    0.2855
+       Total |   886.66553     1,612  .550040651   Root MSE        =    .62689
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |  -.0007795   .0287728    -0.03   0.978    -.0572197    .0556606
+    real_interest_log |  -.0030322   .0241192    -0.13   0.900     -.050344    .0442796
+deposit_interest_rate |  -.0324354   .0075655    -4.29   0.000    -.0472758    -.017595
+foreign_direct_inve~t |    .010884   .0032704     3.33   0.001     .0044689    .0172991
+government_consumpt~n |  -.0219661   .0072628    -3.02   0.003    -.0362127   -.0077195
+  gross_fixed_capital |   .0114069   .0038456     2.97   0.003     .0038636    .0189503
+                      |
+                 year |
+                2001  |  -.3635818   .1210285    -3.00   0.003    -.6009889   -.1261748
+                2002  |  -.2887739    .121285    -2.38   0.017     -.526684   -.0508637
+                2003  |   -.114588   .1212331    -0.95   0.345    -.3523964    .1232204
+                2004  |   .0534442   .1225632     0.44   0.663    -.1869733    .2938617
+                2005  |  -.0632884   .1209373    -0.52   0.601    -.3005166    .1739397
+                2006  |  -.1332355   .1195512    -1.11   0.265    -.3677447    .1012737
+                2007  |    -.11161    .120397    -0.93   0.354    -.3477785    .1245584
+                2008  |  -.3200549   .1283909    -2.49   0.013     -.571904   -.0682058
+                2009  |  -.8466764   .1281613    -6.61   0.000    -1.098075   -.5952778
+                2010  |  -.1762992   .1216499    -1.45   0.147    -.4149253    .0623269
+                2011  |  -.3440183   .1231296    -2.79   0.005    -.5855469   -.1024897
+                2012  |  -.6519878   .1189561    -5.48   0.000    -.8853297   -.4186458
+                2013  |  -.4403492   .1175997    -3.74   0.000    -.6710304   -.2096681
+                2014  |  -.4697517   .1191294    -3.94   0.000    -.7034335   -.2360699
+                2015  |  -.5197323   .1209484    -4.30   0.000    -.7569824   -.2824823
+                2016  |  -.4979419   .1219091    -4.08   0.000    -.7370763   -.2588075
+                2017  |  -.4054052   .1221378    -3.32   0.001    -.6449883   -.1658221
+                2018  |  -.4873972   .1247649    -3.91   0.000    -.7321335   -.2426609
+                2019  |  -.6491036   .1248852    -5.20   0.000     -.894076   -.4041312
+                2020  |   -1.22696   .1958607    -6.26   0.000    -1.611157   -.8427638
+                2021  |   -.051066   .1369269    -0.37   0.709    -.3196591    .2175271
+                2022  |  -.1224486     .14923    -0.82   0.412    -.4151753    .1702781
+                2023  |  -.5075857   .1401302    -3.62   0.000    -.7824623   -.2327091
+                      |
+      country_encoded |
+             Algeria  |    -.07113   .2224581    -0.32   0.749    -.5074994    .3652393
+              Angola  |   .2426029   .2289058     1.06   0.289    -.2064142    .6916201
+             Armenia  |   .6914407   .1949346     3.55   0.000     .3090608    1.073821
+           Australia  |  -.0350917   .2038745    -0.17   0.863     -.435008    .3648245
+          Azerbaijan  |   .3651962   .2084374     1.75   0.080    -.0436705    .7740629
+        Bahamas, The  |   -.620583   .2047756    -3.03   0.002    -1.022267   -.2188993
+             Bahrain  |   .2270281   .2531206     0.90   0.370    -.2694882    .7235443
+          Bangladesh  |    .408138   .1943961     2.10   0.036     .0268145    .7894616
+             Belarus  |  -.0560342   .3201307    -0.18   0.861    -.6839963    .5719279
+              Belize  |    .164055   .2091516     0.78   0.433    -.2462127    .5743227
+               Benin  |   .3528571   .2163853     1.63   0.103    -.0715999    .7773142
+              Bhutan  |   .2931386   .2283563     1.28   0.199    -.1548007    .7410779
+             Bolivia  |   .2867111   .2021163     1.42   0.156    -.1097562    .6831784
+Bosnia and Herzego..  |  -.2295541   .2488072    -0.92   0.356    -.7176094    .2585012
+            Botswana  |   .3979362   .2367392     1.68   0.093    -.0664468    .8623191
+              Brazil  |   .2528869   .2158981     1.17   0.242    -.1706146    .6763884
+   Brunei Darussalam  |  -.3433239   .2895908    -1.19   0.236    -.9113795    .2247318
+            Bulgaria  |  -.0441711   .2103882    -0.21   0.834    -.4568644    .3685221
+        Burkina Faso  |   .7143666   .2265804     3.15   0.002     .2699111    1.158822
+              Canada  |  -.2606178   .2194695    -1.19   0.235    -.6911248    .1698893
+               Chile  |   .0310763   .2130814     0.15   0.884    -.3868999    .4490525
+               China  |   .5439538   .2031829     2.68   0.008     .1453942    .9425134
+            Colombia  |   .2202089   .1961529     1.12   0.262    -.1645607    .6049785
+             Comoros  |  -.2201201   .2324333    -0.95   0.344    -.6760567    .2358165
+    Congo, Dem. Rep.  |   .6614324   .2484043     2.66   0.008     .1741675    1.148697
+          Costa Rica  |   .1747623   .1960146     0.89   0.373    -.2097361    .5592607
+       Cote d'Ivoire  |    .829217   .3904952     2.12   0.034     .0632293    1.595205
+             Croatia  |  -.3502213   .2407386    -1.45   0.146    -.8224493    .1220068
+             Czechia  |  -.2278653   .2063024    -1.10   0.270     -.632544    .1768134
+  Dominican Republic  |   .4012493    .194773     2.06   0.040     .0191864    .7833123
+    Egypt, Arab Rep.  |   .3374966    .204326     1.65   0.099    -.0633053    .7382985
+                Fiji  |  -.3587509   .2151377    -1.67   0.096    -.7807608     .063259
+         Gambia, The  |   .3746337   .2143397     1.75   0.081    -.0458108    .7950783
+             Georgia  |   .6725043   .2047269     3.28   0.001     .2709161    1.074092
+           Guatemala  |    .107345   .1973046     0.54   0.586    -.2796838    .4943737
+       Guinea-Bissau  |    .383333   .3182915     1.20   0.229    -.2410213    1.007687
+              Guyana  |  -.8398566   .3634543    -2.31   0.021    -1.552801   -.1269119
+               Haiti  |  -.1070249    .236158    -0.45   0.650    -.5702677    .3562179
+            Honduras  |   .3955379   .1974434     2.00   0.045     .0082369    .7828389
+Hong Kong SAR, China  |  -.3511758   .2305948    -1.52   0.128     -.803506    .1011543
+             Hungary  |  -.2701071   .2234687    -1.21   0.227     -.708459    .1682447
+           Indonesia  |   .3482205   .1981484     1.76   0.079    -.0404634    .7369044
+  Iran, Islamic Rep.  |   .6223785   .3523624     1.77   0.078    -.0688087    1.313566
+                Iraq  |   .9807782   .3012818     3.26   0.001     .3897899    1.571767
+              Israel  |   .3906142   .2757005     1.42   0.157    -.1501946    .9314229
+             Jamaica  |  -.7507527   .2051886    -3.66   0.000    -1.153247   -.3482588
+               Japan  |  -.6981158   .2223555    -3.14   0.002    -1.134284   -.2619477
+              Jordan  |   .1925482   .2083424     0.92   0.356    -.2161321    .6012284
+               Kenya  |   .2444164   .1980481     1.23   0.217    -.1440709    .6329037
+         Korea, Rep.  |  -.0643363   .1889229    -0.34   0.733    -.4349237    .3062511
+              Kosovo  |    .164914   .2493905     0.66   0.509    -.3242855    .6541135
+              Kuwait  |  -.2720842   .3249175    -0.84   0.403    -.9094359    .3652675
+     Kyrgyz Republic  |   .0733463   .1970074     0.37   0.710    -.3130996    .4597922
+             Lao PDR  |   .4050264   .2352229     1.72   0.085    -.0563822     .866435
+             Lebanon  |   .0418137    .262566     0.16   0.873    -.4732304    .5568579
+             Lesotho  |   .4938603   .3086629     1.60   0.110    -.1116066    1.099327
+               Libya  |   1.932133    .473765     4.08   0.000     1.002804    2.861461
+    Macao SAR, China  |   .6274528   .2376505     2.64   0.008     .1612822    1.093623
+          Madagascar  |   .4786214   .2146739     2.23   0.026     .0575213    .8997214
+            Malaysia  |   .2666506     .20939     1.27   0.203    -.1440848    .6773859
+            Maldives  |   .7162809   .2537657     2.82   0.005     .2184991    1.214063
+                Mali  |   .2141087   .2506457     0.85   0.393     -.277553    .7057703
+          Mauritania  |  -.2304813   .2140841    -1.08   0.282    -.6504244    .1894617
+           Mauritius  |   .2980945   .1949385     1.53   0.126     -.084293     .680482
+              Mexico  |  -.5042502   .1971011    -2.56   0.011    -.8908799   -.1176206
+             Moldova  |   .3768496   .2069259     1.82   0.069    -.0290521    .7827513
+            Mongolia  |   .6013719   .2066098     2.91   0.004     .1960902    1.006654
+          Montenegro  |   .2047323   .2435324     0.84   0.401     -.272976    .6824406
+             Namibia  |   .1332828   .2243622     0.59   0.553    -.3068216    .5733872
+         Netherlands  |  -1.031733   .2545176    -4.05   0.000     -1.53099   -.5324761
+         New Zealand  |   .0426745    .213245     0.20   0.841    -.3756226    .4609716
+           Nicaragua  |   .2394798   .2298841     1.04   0.298    -.2114563    .6904158
+               Niger  |   .5701555   .2406278     2.37   0.018     .0981448    1.042166
+     North Macedonia  |  -.0608569   .2135392    -0.28   0.776    -.4797311    .3580173
+              Norway  |  -.3371583   .3040711    -1.11   0.268    -.9336182    .2593016
+                Oman  |   .1307502   .2584052     0.51   0.613    -.3761323    .6376328
+            Pakistan  |   .3622545   .2215484     1.64   0.102    -.0723304    .7968393
+              Panama  |   .1173383   .2781181     0.42   0.673    -.4282126    .6628892
+    Papua New Guinea  |  -.9752516   .3490438    -2.79   0.005    -1.659929   -.2905742
+            Paraguay  |  -.3719519   .1984846    -1.87   0.061    -.7612953    .0173914
+                Peru  |   .2098528   .1932234     1.09   0.278    -.1691704    .5888759
+         Philippines  |    .358647   .1980528     1.81   0.070    -.0298495    .7471435
+             Romania  |   .3833846   .2107848     1.82   0.069    -.0300866    .7968559
+  Russian Federation  |   .0813051   .2606547     0.31   0.755      -.42999    .5926002
+              Rwanda  |   .9547656   .1977747     4.83   0.000     .5668146    1.342717
+               Samoa  |  -.5080997   .2411482    -2.11   0.035    -.9811312   -.0350683
+             Senegal  |   .2993651   .2552786     1.17   0.241    -.2013844    .8001146
+              Serbia  |  -.1960027   .6563393    -0.30   0.765    -1.483465    1.091459
+          Seychelles  |   .4805383   .2490739     1.93   0.054    -.0080401    .9691168
+        Sierra Leone  |   .6926527    .234985     2.95   0.003     .2317108    1.153595
+           Singapore  |  -.1333869   .2051904    -0.65   0.516    -.5358843    .2691105
+     Solomon Islands  |   .3871925   .2709027     1.43   0.153     -.144205    .9185899
+        South Africa  |   .0489405   .2080213     0.24   0.814    -.3591099    .4569909
+           Sri Lanka  |   .2882239   .2242687     1.29   0.199    -.1516971    .7281449
+            Suriname  |   .1875265   .3947521     0.48   0.635    -.5868115    .9618644
+              Sweden  |  -.1308593   .2960794    -0.44   0.659    -.7116427    .4499241
+         Switzerland  |  -.4563587   .2239312    -2.04   0.042    -.8956178   -.0170997
+          Tajikistan  |   .7018501   .2361871     2.97   0.003     .2385503     1.16515
+            Tanzania  |   .4879448   .1965787     2.48   0.013       .10234    .8735496
+            Thailand  |   -.147629   .2002276    -0.74   0.461    -.5403914    .2451334
+         Timor-Leste  |   1.552354   .4707987     3.30   0.001     .6288447    2.475863
+                Togo  |   .5939177   .2466017     2.41   0.016     .1101887    1.077647
+               Tonga  |  -.3285573   .2619231    -1.25   0.210    -.8423404    .1852258
+              Uganda  |   .5946625   .2055392     2.89   0.004      .191481    .9978441
+             Ukraine  |   .5705531   .2342535     2.44   0.015      .111046     1.03006
+             Uruguay  |   .2052604   .2327086     0.88   0.378    -.2512163     .661737
+          Uzbekistan  |   .9938163   .2794296     3.56   0.000     .4456928     1.54194
+             Vanuatu  |  -.1102553    .277075    -0.40   0.691    -.6537601    .4332496
+       Venezuela, RB  |   1.119908   .6517933     1.72   0.086    -.1586372    2.398452
+            Viet Nam  |    .419837   .1987875     2.11   0.035     .0298994    .8097745
+  West Bank and Gaza  |  -.0432243   .2422049    -0.18   0.858    -.5183287    .4318802
+         Yemen, Rep.  |   .5605863   .2494809     2.25   0.025     .0712096    1.049963
+              Zambia  |   .3716769   .2443509     1.52   0.128     -.107637    .8509908
+            Zimbabwe  |    .526993   .6510106     0.81   0.418    -.7500164    1.804002
+                      |
+                _cons |   1.921372   .2205427     8.71   0.000      1.48876    2.353984
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg5.xml", replace
+Output/Reg5.xml
+dir : seeout
+
+.         
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net government_consumption i.year i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     1,682
+-------------+----------------------------------   F(147, 1534)    =      4.91
+       Model |  341.937652       147  2.32610647   Prob > F        =    0.0000
+    Residual |  726.363199     1,534  .473509256   R-squared       =    0.3201
+-------------+----------------------------------   Adj R-squared   =    0.2549
+       Total |  1068.30085     1,681  .635515081   Root MSE        =    .68812
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0330345   .0305113     1.08   0.279    -.0268138    .0928827
+    real_interest_log |   .0036945   .0257924     0.14   0.886    -.0468975    .0542866
+deposit_interest_rate |  -.0391982   .0081746    -4.80   0.000    -.0552328   -.0231637
+foreign_direct_inve~t |   .0107139   .0033039     3.24   0.001     .0042333    .0171945
+government_consumpt~n |  -.0186269    .007605    -2.45   0.014    -.0335442   -.0037097
+                      |
+                 year |
+                2001  |  -.3902696   .1300014    -3.00   0.003    -.6452688   -.1352704
+                2002  |  -.3783449   .1303797    -2.90   0.004    -.6340863   -.1226035
+                2003  |   -.124203   .1303237    -0.95   0.341    -.3798345    .1314285
+                2004  |   .0459956   .1320444     0.35   0.728     -.213011    .3050022
+                2005  |  -.1136709   .1301449    -0.87   0.383    -.3689516    .1416098
+                2006  |  -.1293714   .1286259    -1.01   0.315    -.3816726    .1229298
+                2007  |    -.08315    .129017    -0.64   0.519    -.3362183    .1699182
+                2008  |  -.2816893   .1370124    -2.06   0.040    -.5504407   -.0129379
+                2009  |  -.8441316   .1384446    -6.10   0.000    -1.115692   -.5725709
+                2010  |  -.2049142   .1310223    -1.56   0.118     -.461916    .0520875
+                2011  |  -.3518484   .1319398    -2.67   0.008      -.61065   -.0930469
+                2012  |  -.6628686   .1281139    -5.17   0.000    -.9141655   -.4115716
+                2013  |  -.5702714   .1265766    -4.51   0.000    -.8185529     -.32199
+                2014  |  -.4697806   .1281006    -3.67   0.000    -.7210513   -.2185098
+                2015  |  -.5426582   .1298245    -4.18   0.000    -.7973104    -.288006
+                2016  |  -.4896473   .1309281    -3.74   0.000    -.7464643   -.2328302
+                2017  |  -.4261665   .1315247    -3.24   0.001    -.6841538   -.1681793
+                2018  |  -.4778823   .1337536    -3.57   0.000    -.7402416    -.215523
+                2019  |  -.6760382   .1343544    -5.03   0.000    -.9395759   -.4125005
+                2020  |    -1.2361   .2134776    -5.79   0.000    -1.654839   -.8173617
+                2021  |  -.1059228   .1477483    -0.72   0.474    -.3957329    .1838873
+                2022  |  -.1500439   .1602607    -0.94   0.349    -.4643972    .1643095
+                2023  |  -.5392674   .1508368    -3.58   0.000    -.8351355   -.2433993
+                      |
+      country_encoded |
+             Algeria  |  -.0598231   .2431147    -0.25   0.806    -.5366955    .4170492
+              Angola  |   .1638068    .250298     0.65   0.513    -.3271557    .6547693
+             Armenia  |   .6726788   .2135485     3.15   0.002     .2538008    1.091557
+               Aruba  |  -.7288062   .2599507    -2.80   0.005    -1.238702   -.2189099
+           Australia  |   -.117438   .2219767    -0.53   0.597    -.5528478    .3179718
+          Azerbaijan  |   .3717731     .22798     1.63   0.103    -.0754123    .8189586
+        Bahamas, The  |  -.6730742   .2242177    -3.00   0.003     -1.11288   -.2332686
+             Bahrain  |   .1510044   .2762891     0.55   0.585    -.3909399    .6929487
+          Bangladesh  |   .3942697   .2127317     1.85   0.064     -.023006    .8115454
+             Belarus  |  -.0882664   .3509141    -0.25   0.801    -.7765885    .6000557
+              Belize  |   .0147759   .2226499     0.07   0.947    -.4219544    .4515062
+               Benin  |   .2825224   .2348918     1.20   0.229    -.1782206    .7432654
+              Bhutan  |   .5330889   .2274318     2.34   0.019     .0869789     .979199
+             Bolivia  |   .1124104   .2141812     0.52   0.600    -.3077085    .5325293
+Bosnia and Herzego..  |  -.3468036   .2692085    -1.29   0.198    -.8748592    .1812521
+            Botswana  |   .2850007   .2558139     1.11   0.265    -.2167812    .7867826
+              Brazil  |   .1019833    .229421     0.44   0.657    -.3480287    .5519953
+   Brunei Darussalam  |  -.3590529   .3167222    -1.13   0.257    -.9803072    .2622014
+            Bulgaria  |  -.1795708    .225792    -0.80   0.427    -.6224644    .2633228
+        Burkina Faso  |   .6074508   .2439825     2.49   0.013     .1288764    1.086025
+          Cabo Verde  |    .038661   .2506274     0.15   0.877    -.4529475    .5302696
+              Canada  |  -.3935247   .2367049    -1.66   0.097    -.8578242    .0707747
+               Chile  |  -.0508742   .2320097    -0.22   0.826    -.5059639    .4042156
+               China  |   .6512012   .2185221     2.98   0.003     .2225675    1.079835
+            Colombia  |   .0940043    .210909     0.45   0.656    -.3196961    .5077047
+             Comoros  |   -.402633   .2496521    -1.61   0.107    -.8923286    .0870625
+    Congo, Dem. Rep.  |   .5375148   .2682307     2.00   0.045     .0113771    1.063653
+          Costa Rica  |   .0250668   .2088885     0.12   0.904    -.3846704    .4348039
+       Cote d'Ivoire  |   .7791959   .4277424     1.82   0.069    -.0598258    1.618218
+             Croatia  |  -.4826923     .26052    -1.85   0.064    -.9937052    .0283207
+             Czechia  |  -.3070583   .2246541    -1.37   0.172      -.74772    .1336034
+            Dominica  |  -1.459202    .279187    -5.23   0.000     -2.00683    -.911573
+  Dominican Republic  |   .3598328   .2130961     1.69   0.092    -.0581576    .7778231
+    Egypt, Arab Rep.  |   .1787451   .2173329     0.82   0.411    -.2475559     .605046
+                Fiji  |  -.5124643   .2295761    -2.23   0.026    -.9627805    -.062148
+         Gambia, The  |   .2591425   .2303877     1.12   0.261    -.1927655    .7110506
+             Georgia  |   .6085277   .2218853     2.74   0.006     .1732971    1.043758
+           Guatemala  |  -.0646207   .2096734    -0.31   0.758    -.4758975    .3466562
+       Guinea-Bissau  |   .2848166   .3459807     0.82   0.411    -.3938286    .9634618
+              Guyana  |  -.9961037   .3945331    -2.52   0.012    -1.769985   -.2222224
+               Haiti  |  -.3106755   .2515125    -1.24   0.217    -.8040203    .1826693
+            Honduras  |   .3231422   .2147476     1.50   0.133    -.0980877     .744372
+Hong Kong SAR, China  |  -.4668333   .2439021    -1.91   0.056    -.9452501    .0115836
+             Hungary  |   -.380227   .2400368    -1.58   0.113    -.8510619    .0906079
+           Indonesia  |   .3389806   .2172367     1.56   0.119    -.0871317    .7650928
+  Iran, Islamic Rep.  |   .5779563   .3862698     1.50   0.135    -.1797164    1.335629
+                Iraq  |   .8164301   .3256733     2.51   0.012     .1776181    1.455242
+              Israel  |   .2883113    .298683     0.97   0.335    -.2975589    .8741815
+             Jamaica  |  -.8516929   .2228162    -3.82   0.000    -1.288749   -.4146364
+               Japan  |  -.7483674   .2424452    -3.09   0.002    -1.223927   -.2728083
+              Jordan  |   .0996123   .2250755     0.44   0.658     -.341876    .5411006
+               Kenya  |   .0953134   .2122785     0.45   0.653    -.3210734    .5117003
+         Korea, Rep.  |  -.0760289   .2071448    -0.37   0.714    -.4823458    .3302879
+              Kosovo  |   .1518418   .2736472     0.55   0.579    -.3849204     .688604
+              Kuwait  |  -.1693408   .2859265    -0.59   0.554     -.730189    .3915074
+     Kyrgyz Republic  |  -.0500332   .2133666    -0.23   0.815    -.4685544    .3684879
+             Lao PDR  |   .3494788   .2577631     1.36   0.175    -.1561264    .8550841
+             Lebanon  |  -.0041056   .2868849    -0.01   0.989    -.5668336    .5586224
+             Lesotho  |   .3496309   .3323525     1.05   0.293    -.3022825    1.001544
+               Libya  |   1.709311   .5161087     3.31   0.001     .6969578    2.721664
+    Macao SAR, China  |   .5058589   .2573566     1.97   0.050     .0010509    1.010667
+          Madagascar  |   .3718605   .2313156     1.61   0.108    -.0818678    .8255888
+            Malaysia  |   .1860831   .2282257     0.82   0.415    -.2615843    .6337506
+            Maldives  |   .7817586   .2773378     2.82   0.005     .2377572     1.32576
+                Mali  |   .1106096   .2705364     0.41   0.683    -.4200507    .6412698
+          Mauritania  |  -.1803389   .2341131    -0.77   0.441    -.6395546    .2788767
+           Mauritius  |   .1861417   .2104693     0.88   0.377    -.2266963    .5989797
+              Mexico  |  -.6170799   .2136823    -2.89   0.004     -1.03622   -.1979396
+             Moldova  |   .2884277   .2240903     1.29   0.198    -.1511281    .7279834
+            Mongolia  |   .6059251   .2262528     2.68   0.007     .1621276    1.049723
+          Montenegro  |   .1106315   .2633472     0.42   0.674    -.4059271    .6271902
+          Mozambique  |   .5457962   .2373155     2.30   0.022     .0802991    1.011293
+             Namibia  |  -.0087396   .2403605    -0.04   0.971    -.4802096    .4627305
+         Netherlands  |  -1.176261   .2673288    -4.40   0.000     -1.70063   -.6518926
+         New Zealand  |    -.06285   .2308978    -0.27   0.786    -.5157587    .3900587
+           Nicaragua  |  -.0204371   .2208292    -0.09   0.926    -.4535962     .412722
+               Niger  |   .5772945    .263198     2.19   0.028     .0610287     1.09356
+     North Macedonia  |  -.1541355   .2313492    -0.67   0.505    -.6079297    .2996587
+              Norway  |  -.4536138   .3310068    -1.37   0.171    -1.102888      .19566
+                Oman  |   .1148392   .2828883     0.41   0.685    -.4400496     .669728
+            Pakistan  |   .1598139   .2343197     0.68   0.495    -.2998068    .6194347
+              Panama  |  -.0047337   .3014017    -0.02   0.987    -.5959366    .5864692
+    Papua New Guinea  |  -1.143085    .379998    -3.01   0.003    -1.888455   -.3977144
+            Paraguay  |  -.5161103    .213225    -2.42   0.016    -.9343537    -.097867
+                Peru  |   .0925449   .2086936     0.44   0.658      -.31681    .5018999
+         Philippines  |   .2374302   .2142365     1.11   0.268    -.1827973    .6576576
+               Qatar  |   .2215784   .3221887     0.69   0.492    -.4103984    .8535552
+             Romania  |    .311857   .2294432     1.36   0.174    -.1381986    .7619126
+  Russian Federation  |  -.0604947   .2819305    -0.21   0.830    -.6135046    .4925152
+              Rwanda  |    .835728   .2129334     3.92   0.000     .4180566    1.253399
+               Samoa  |  -.5328684   .2645357    -2.01   0.044    -1.051758   -.0139786
+             Senegal  |   .2372558   .2779027     0.85   0.393    -.3078535    .7823651
+              Serbia  |  -.3329279   .7173834    -0.46   0.643    -1.740084    1.074228
+          Seychelles  |   .3783448   .2673791     1.42   0.157    -.1461225     .902812
+        Sierra Leone  |   .4909484   .2475939     1.98   0.048       .00529    .9766068
+           Singapore  |  -.1876324   .2227364    -0.84   0.400    -.6245324    .2492677
+     Solomon Islands  |   .1639473   .2853835     0.57   0.566    -.3958359    .7237304
+        South Africa  |  -.1271424   .2195065    -0.58   0.563     -.557707    .3034222
+           Sri Lanka  |    .219684   .2453327     0.90   0.371     -.261539    .7009069
+            Suriname  |   .3078461   .4286672     0.72   0.473    -.5329896    1.148682
+              Sweden  |  -.2717481   .3203211    -0.85   0.396    -.9000617    .3565654
+         Switzerland  |  -.4965755   .2453238    -2.02   0.043     -.977781   -.0153701
+          Tajikistan  |   .6182537   .2575903     2.40   0.017     .1129872     1.12352
+            Tanzania  |   .4899638   .2155488     2.27   0.023     .0671624    .9127653
+            Thailand  |  -.2312087   .2180137    -1.06   0.289    -.6588451    .1964278
+         Timor-Leste  |   1.438071   .5042988     2.85   0.004      .448883    2.427259
+                Togo  |   .5167439    .267452     1.93   0.054    -.0078665    1.041354
+               Tonga  |  -.4159788   .2854064    -1.46   0.145    -.9758067    .1438491
+              Uganda  |   .5247921    .223857     2.34   0.019     .0856939    .9638902
+             Ukraine  |   .4315184   .2508911     1.72   0.086    -.0606075    .9236443
+             Uruguay  |   .0467998    .249752     0.19   0.851    -.4430916    .5366912
+          Uzbekistan  |   1.000933   .3060162     3.27   0.001     .4006786    1.601188
+             Vanuatu  |  -.1842293   .3028052    -0.61   0.543    -.7781853    .4097267
+       Venezuela, RB  |   1.002095   .7139062     1.40   0.161    -.3982406     2.40243
+            Viet Nam  |   .4383811   .2179733     2.01   0.044     .0108239    .8659384
+  West Bank and Gaza  |  -.1908093   .2605946    -0.73   0.464    -.7019686      .32035
+         Yemen, Rep.  |   .4183546   .2673323     1.56   0.118    -.1060207    .9427299
+              Zambia  |   .3781576   .2680074     1.41   0.158     -.147542    .9038572
+            Zimbabwe  |   .2274624   .7094778     0.32   0.749    -1.164187    1.619111
+                      |
+                _cons |   2.227275   .2162948    10.30   0.000      1.80301     2.65154
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg6.xml", replace
+Output/Reg6.xml
+dir : seeout
+
+.         
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net i.year i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     1,994
+-------------+----------------------------------   F(160, 1833)    =      4.57
+       Model |  364.656084       160  2.27910053   Prob > F        =    0.0000
+    Residual |  913.769713     1,833  .498510482   R-squared       =    0.2852
+-------------+----------------------------------   Adj R-squared   =    0.2228
+       Total |   1278.4258     1,993  .641458001   Root MSE        =    .70605
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0106204   .0282923     0.38   0.707     -.044868    .0661089
+    real_interest_log |  -.0006224   .0243724    -0.03   0.980     -.048423    .0471782
+deposit_interest_rate |  -.0354019   .0078457    -4.51   0.000    -.0507894   -.0200145
+foreign_direct_inve~t |   .0103756   .0026959     3.85   0.000     .0050883    .0156629
+                      |
+                 year |
+                2001  |  -.4058141   .1222184    -3.32   0.001     -.645516   -.1661122
+                2002  |  -.4026729   .1196792    -3.36   0.001    -.6373949   -.1679509
+                2003  |  -.0730899   .1206129    -0.61   0.545     -.309643    .1634632
+                2004  |  -.0075202   .1211811    -0.06   0.951    -.2451877    .2301472
+                2005  |  -.0947922   .1202787    -0.79   0.431    -.3306898    .1411055
+                2006  |  -.0674561   .1197062    -0.56   0.573    -.3022308    .1673187
+                2007  |  -.0987927   .1191296    -0.83   0.407    -.3324367    .1348514
+                2008  |  -.3123429   .1266957    -2.47   0.014    -.5608259   -.0638599
+                2009  |  -.7678761   .1295076    -5.93   0.000    -1.021874   -.5138781
+                2010  |  -.2772854   .1223657    -2.27   0.024    -.5172763   -.0372945
+                2011  |  -.4251228   .1228374    -3.46   0.001    -.6660388   -.1842068
+                2012  |   -.658702   .1188667    -5.54   0.000    -.8918304   -.4255736
+                2013  |  -.5579533   .1177494    -4.74   0.000    -.7888904   -.3270163
+                2014  |  -.4715346    .118828    -3.97   0.000    -.7045871    -.238482
+                2015  |  -.6042105   .1217613    -4.96   0.000     -.843016   -.3654051
+                2016  |   -.483452   .1225055    -3.95   0.000     -.723717   -.2431869
+                2017  |  -.4583775   .1224423    -3.74   0.000    -.6985184   -.2182365
+                2018  |  -.5428511   .1248553    -4.35   0.000    -.7877246   -.2979775
+                2019  |  -.6960701   .1245589    -5.59   0.000    -.9403623   -.4517779
+                2020  |  -1.024609   .2038847    -5.03   0.000    -1.424479   -.6247379
+                2021  |  -.1427031   .1382801    -1.03   0.302    -.4139063    .1285001
+                2022  |  -.0790211   .1469412    -0.54   0.591    -.3672108    .2091687
+                2023  |  -.4490841   .1360105    -3.30   0.001    -.7158359   -.1823324
+                      |
+      country_encoded |
+             Algeria  |  -.1720266   .2437826    -0.71   0.480    -.6501475    .3060943
+              Angola  |   .0830498   .2530819     0.33   0.743    -.4133093     .579409
+ Antigua and Barbuda  |  -.2424977   .2219805    -1.09   0.275    -.6778589    .1928636
+             Armenia  |   .6622133   .2186214     3.03   0.002     .2334401    1.090987
+               Aruba  |  -.9454558   .2482883    -3.81   0.000    -1.432413   -.4584981
+           Australia  |  -.2543744   .2191619    -1.16   0.246    -.6842077    .1754589
+          Azerbaijan  |   .3481325   .2326989     1.50   0.135    -.1082503    .8045153
+        Bahamas, The  |   -.667237   .2296749    -2.91   0.004    -1.117689    -.216785
+             Bahrain  |   .0610013   .2815508     0.22   0.828    -.4911927    .6131954
+          Bangladesh  |   .4934546   .2134309     2.31   0.021     .0748614    .9120479
+            Barbados  |  -1.063516   .2424151    -4.39   0.000    -1.538954   -.5880768
+             Belarus  |   -.212293   .3567172    -0.60   0.552    -.9119079    .4873219
+              Belize  |   -.082399   .2248446    -0.37   0.714    -.5233775    .3585794
+               Benin  |    .261174   .2402085     1.09   0.277     -.209937    .7322851
+              Bhutan  |   .3712628   .2198992     1.69   0.092    -.0600165     .802542
+             Bolivia  |   .0229396   .2159772     0.11   0.915    -.4006476    .4465267
+Bosnia and Herzego..  |  -.5365497   .2627592    -2.04   0.041    -1.051889   -.0212108
+            Botswana  |  -.0043652   .2296389    -0.02   0.985    -.4547466    .4460161
+              Brazil  |  -.0560795   .2246598    -0.25   0.803    -.4966955    .3845365
+   Brunei Darussalam  |  -.6324193   .3103622    -2.04   0.042     -1.24112   -.0237186
+            Bulgaria  |  -.2767093   .2262921    -1.22   0.222    -.7205268    .1671082
+        Burkina Faso  |   .4714059   .2456847     1.92   0.055    -.0104454    .9532572
+          Cabo Verde  |  -.0926602    .242022    -0.38   0.702     -.567328    .3820076
+              Canada  |  -.5502549   .2317894    -2.37   0.018    -1.004854   -.0956559
+               Chile  |  -.0700898   .2375232    -0.30   0.768    -.5359342    .3957547
+               China  |   .5324437   .2205177     2.41   0.016     .0999513    .9649361
+            Colombia  |   .0312755   .2142423     0.15   0.884    -.3889091    .4514602
+             Comoros  |  -.3866799   .2555175    -1.51   0.130     -.887816    .1144561
+    Congo, Dem. Rep.  |   .6068851   .2734618     2.22   0.027     .0705558    1.143214
+          Costa Rica  |  -.0490278   .2114838    -0.23   0.817    -.4638023    .3657467
+       Cote d'Ivoire  |   .3886655   .2573872     1.51   0.131    -.1161375    .8934684
+             Croatia  |  -.6613141   .2551585    -2.59   0.010    -1.161746   -.1608822
+             Czechia  |  -.4494064   .2204581    -2.04   0.042    -.8817819   -.0170309
+            Dominica  |  -.9972106   .2250075    -4.43   0.000    -1.438509   -.5559126
+  Dominican Republic  |   .3732047   .2181263     1.71   0.087    -.0545974    .8010069
+    Egypt, Arab Rep.  |   .1758439   .2222514     0.79   0.429    -.2600487    .6117365
+            Eswatini  |  -.1768876   .2230997    -0.79   0.428    -.6144438    .2606687
+            Ethiopia  |   .0540496   .4373566     0.12   0.902      -.80372    .9118192
+                Fiji  |  -.5648843   .2254776    -2.51   0.012    -1.007104   -.1226644
+         Gambia, The  |   .2696428   .2350169     1.15   0.251    -.1912862    .7305719
+             Georgia  |   .5418943   .2257293     2.40   0.016     .0991807    .9846078
+             Grenada  |  -.4317854   .2229489    -1.94   0.053     -.869046    .0054752
+           Guatemala  |  -.0337191   .2144564    -0.16   0.875    -.4543236    .3868855
+       Guinea-Bissau  |   .1875656   .3529789     0.53   0.595    -.5047175    .8798487
+              Guyana  |  -.0543964   .2262678    -0.24   0.810    -.4981662    .3893734
+               Haiti  |  -.2214144   .2558617    -0.87   0.387    -.7232254    .2803966
+            Honduras  |   .2496302   .2171974     1.15   0.251    -.1763502    .6756106
+Hong Kong SAR, China  |  -.4111615   .2438031    -1.69   0.092    -.8893226    .0669995
+             Hungary  |  -.5658821   .2336939    -2.42   0.016    -1.024216   -.1075478
+           Indonesia  |   .3768667   .2214974     1.70   0.089    -.0575469    .8112804
+  Iran, Islamic Rep.  |   .4891831   .3942636     1.24   0.215    -.2840698    1.262436
+                Iraq  |   .6681368   .3282623     2.04   0.042     .0243295    1.311944
+              Israel  |   .0902831   .2941886     0.31   0.759    -.4866969    .6672631
+             Jamaica  |  -.8265098   .2201589    -3.75   0.000    -1.258299   -.3947212
+               Japan  |  -.9068183   .2398885    -3.78   0.000    -1.377302   -.4363347
+              Jordan  |  -.0833481   .2157474    -0.39   0.699    -.5064847    .3397885
+               Kenya  |   .0493372   .2158415     0.23   0.819    -.3739839    .4726583
+         Korea, Rep.  |   -.155727   .2100099    -0.74   0.458    -.5676108    .2561568
+              Kosovo  |   .1479216   .2803532     0.53   0.598    -.4019237    .6977668
+              Kuwait  |  -.3603156   .2811133    -1.28   0.200    -.9116516    .1910204
+     Kyrgyz Republic  |  -.1518275   .2125451    -0.71   0.475    -.5686836    .2650285
+             Lao PDR  |   .4086461   .2632047     1.55   0.121    -.1075666    .9248588
+             Lebanon  |  -.0441187   .2937148    -0.15   0.881    -.6201695    .5319321
+             Lesotho  |  -.2654599   .2340303    -1.13   0.257     -.724454    .1935342
+             Liberia  |  -.2273263   .2579393    -0.88   0.378     -.733212    .2785594
+               Libya  |   1.582338   .5250075     3.01   0.003     .5526627    2.612014
+    Macao SAR, China  |   .5148069   .2634874     1.95   0.051    -.0019602    1.031574
+          Madagascar  |   .2711153   .2311015     1.17   0.241    -.1821346    .7243652
+            Malaysia  |    .159786   .2335237     0.68   0.494    -.2982145    .6177865
+            Maldives  |   .5888946   .2369852     2.48   0.013     .1241053    1.053684
+                Mali  |   .0034892   .2743464     0.01   0.990    -.5345751    .5415535
+          Mauritania  |  -.2558641   .2376793    -1.08   0.282    -.7220148    .2102866
+           Mauritius  |   .1308767   .2142155     0.61   0.541    -.2892554    .5510088
+              Mexico  |  -.5959036   .2185007    -2.73   0.006     -1.02444   -.1673671
+             Moldova  |   .1876216   .2247285     0.83   0.404    -.2531293    .6283724
+            Mongolia  |   .5511856   .2297106     2.40   0.017     .1006636    1.001708
+          Montenegro  |   -.021546   .2620892    -0.08   0.934    -.5355707    .4924787
+          Mozambique  |   .3825265   .2322012     1.65   0.100    -.0728803    .8379332
+             Myanmar  |   .9014394   .2402356     3.75   0.000     .4302751    1.372604
+             Namibia  |  -.2416329   .2256226    -1.07   0.284    -.6841372    .2008714
+         Netherlands  |   -1.39422   .2555447    -5.46   0.000    -1.895409   -.8930303
+         New Zealand  |  -.2034184    .229373    -0.89   0.375    -.6532782    .2464415
+           Nicaragua  |  -.0242623   .2260105    -0.11   0.915    -.4675275    .4190028
+               Niger  |   .4452991   .2657444     1.68   0.094    -.0758946    .9664928
+             Nigeria  |   .4073302   .2309312     1.76   0.078    -.0455857    .8602461
+     North Macedonia  |  -.2627199   .2328724    -1.13   0.259    -.7194431    .1940033
+              Norway  |   -.668907   .3273292    -2.04   0.041    -1.310884   -.0269297
+                Oman  |  -.0721265   .2808477    -0.26   0.797    -.6229415    .4786886
+            Pakistan  |   .1883226   .2395698     0.79   0.432    -.2815359    .6581812
+              Panama  |  -.0826431   .3079599    -0.27   0.788    -.6866323     .521346
+    Papua New Guinea  |  -.1809272   .2275232    -0.80   0.427    -.6271591    .2653048
+            Paraguay  |  -.4882479   .2179441    -2.24   0.025    -.9156927   -.0608032
+                Peru  |   .0864356   .2137935     0.40   0.686    -.3328688      .50574
+         Philippines  |   .2626372   .2193216     1.20   0.231    -.1675093    .6927838
+               Qatar  |   .0093412   .3080142     0.03   0.976    -.5947544    .6134369
+             Romania  |   .2355237   .2319792     1.02   0.310    -.2194476     .690495
+  Russian Federation  |   -.179486   .2833537    -0.63   0.527     -.735216     .376244
+              Rwanda  |   .7627521    .215611     3.54   0.000     .3398831    1.185621
+               Samoa  |  -.3947773    .225142    -1.75   0.080    -.8363392    .0467845
+Sao Tome and Princ..  |  -.0096706   .2190343    -0.04   0.965    -.4392535    .4199123
+             Senegal  |   .1685894   .2832934     0.60   0.552    -.3870224    .7242012
+              Serbia  |  -.4752949   .7302152    -0.65   0.515    -1.907436    .9568463
+          Seychelles  |   .0594626   .2375432     0.25   0.802     -.406421    .5253463
+        Sierra Leone  |    .601783   .2509155     2.40   0.017     .1096727    1.093893
+           Singapore  |  -.1569944   .2263428    -0.69   0.488    -.6009113    .2869225
+     Solomon Islands  |  -.1176554   .2622028    -0.45   0.654     -.631903    .3965923
+        South Africa  |  -.2562757   .2175891    -1.18   0.239    -.6830243    .1704728
+         South Sudan  |   -.059041   .7271799    -0.08   0.935    -1.485229    1.367147
+           Sri Lanka  |   .3383363   .2317321     1.46   0.144    -.1161504     .792823
+ St. Kitts and Nevis  |  -.4509734   .2252877    -2.00   0.045    -.8928209   -.0091259
+           St. Lucia  |  -.7816454   .2251669    -3.47   0.001    -1.223256   -.3400348
+St. Vincent and th..  |  -.5830966    .219129    -2.66   0.008    -1.012865   -.1533278
+            Suriname  |   .0815364   .2825771     0.29   0.773    -.4726704    .6357433
+              Sweden  |  -.5432311   .3097528    -1.75   0.080    -1.150737    .0642743
+         Switzerland  |  -.5046886   .2508314    -2.01   0.044    -.9966339   -.0127432
+          Tajikistan  |   .6011981   .2634848     2.28   0.023     .0844362     1.11796
+            Tanzania  |   .5121962   .2205427     2.32   0.020     .0796549    .9447375
+            Thailand  |  -.3142119   .2204649    -1.43   0.154    -.7466007    .1181769
+         Timor-Leste  |    .461885   .3105959     1.49   0.137    -.1472741    1.071044
+                Togo  |    .457029   .2732493     1.67   0.095    -.0788835    .9929416
+               Tonga  |  -.6184696   .2813322    -2.20   0.028    -1.170235   -.0667044
+ Trinidad and Tobago  |  -.2406026   .2429256    -0.99   0.322    -.7170427    .2358375
+              Uganda  |   .5194336   .2288722     2.27   0.023     .0705559    .9683113
+             Ukraine  |   .2563436   .2461889     1.04   0.298    -.2264966    .7391838
+             Uruguay  |  -.1850723    .226731    -0.82   0.414    -.6297505    .2596059
+          Uzbekistan  |   .8971798   .3104375     2.89   0.004     .2883316    1.506028
+             Vanuatu  |  -.2631212   .3076549    -0.86   0.393    -.8665122    .3402698
+       Venezuela, RB  |   .9700669   .7309191     1.33   0.185    -.4634548    2.403589
+            Viet Nam  |     .46643   .2225057     2.10   0.036     .0300387    .9028212
+  West Bank and Gaza  |  -.4449746   .2432161    -1.83   0.067    -.9219844    .0320351
+         Yemen, Rep.  |   .3475271   .2713056     1.28   0.200    -.1845734    .8796277
+              Zambia  |   .5016031   .2255002     2.22   0.026     .0593388    .9438675
+            Zimbabwe  |   .3314401   .7270214     0.46   0.649    -1.094437    1.757317
+                      |
+                _cons |   2.047544   .1952257    10.49   0.000     1.664656    2.430432
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg7.xml", replace
+Output/Reg7.xml
+dir : seeout
+
+.         
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate forei
+> gn_direct_investment_net i.year i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     1,994
+-------------+----------------------------------   F(160, 1833)    =      4.57
+       Model |  364.656084       160  2.27910053   Prob > F        =    0.0000
+    Residual |  913.769713     1,833  .498510482   R-squared       =    0.2852
+-------------+----------------------------------   Adj R-squared   =    0.2228
+       Total |   1278.4258     1,993  .641458001   Root MSE        =    .70605
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0106204   .0282923     0.38   0.707     -.044868    .0661089
+    real_interest_log |  -.0006224   .0243724    -0.03   0.980     -.048423    .0471782
+deposit_interest_rate |  -.0354019   .0078457    -4.51   0.000    -.0507894   -.0200145
+foreign_direct_inve~t |   .0103756   .0026959     3.85   0.000     .0050883    .0156629
+                      |
+                 year |
+                2001  |  -.4058141   .1222184    -3.32   0.001     -.645516   -.1661122
+                2002  |  -.4026729   .1196792    -3.36   0.001    -.6373949   -.1679509
+                2003  |  -.0730899   .1206129    -0.61   0.545     -.309643    .1634632
+                2004  |  -.0075202   .1211811    -0.06   0.951    -.2451877    .2301472
+                2005  |  -.0947922   .1202787    -0.79   0.431    -.3306898    .1411055
+                2006  |  -.0674561   .1197062    -0.56   0.573    -.3022308    .1673187
+                2007  |  -.0987927   .1191296    -0.83   0.407    -.3324367    .1348514
+                2008  |  -.3123429   .1266957    -2.47   0.014    -.5608259   -.0638599
+                2009  |  -.7678761   .1295076    -5.93   0.000    -1.021874   -.5138781
+                2010  |  -.2772854   .1223657    -2.27   0.024    -.5172763   -.0372945
+                2011  |  -.4251228   .1228374    -3.46   0.001    -.6660388   -.1842068
+                2012  |   -.658702   .1188667    -5.54   0.000    -.8918304   -.4255736
+                2013  |  -.5579533   .1177494    -4.74   0.000    -.7888904   -.3270163
+                2014  |  -.4715346    .118828    -3.97   0.000    -.7045871    -.238482
+                2015  |  -.6042105   .1217613    -4.96   0.000     -.843016   -.3654051
+                2016  |   -.483452   .1225055    -3.95   0.000     -.723717   -.2431869
+                2017  |  -.4583775   .1224423    -3.74   0.000    -.6985184   -.2182365
+                2018  |  -.5428511   .1248553    -4.35   0.000    -.7877246   -.2979775
+                2019  |  -.6960701   .1245589    -5.59   0.000    -.9403623   -.4517779
+                2020  |  -1.024609   .2038847    -5.03   0.000    -1.424479   -.6247379
+                2021  |  -.1427031   .1382801    -1.03   0.302    -.4139063    .1285001
+                2022  |  -.0790211   .1469412    -0.54   0.591    -.3672108    .2091687
+                2023  |  -.4490841   .1360105    -3.30   0.001    -.7158359   -.1823324
+                      |
+      country_encoded |
+             Algeria  |  -.1720266   .2437826    -0.71   0.480    -.6501475    .3060943
+              Angola  |   .0830498   .2530819     0.33   0.743    -.4133093     .579409
+ Antigua and Barbuda  |  -.2424977   .2219805    -1.09   0.275    -.6778589    .1928636
+             Armenia  |   .6622133   .2186214     3.03   0.002     .2334401    1.090987
+               Aruba  |  -.9454558   .2482883    -3.81   0.000    -1.432413   -.4584981
+           Australia  |  -.2543744   .2191619    -1.16   0.246    -.6842077    .1754589
+          Azerbaijan  |   .3481325   .2326989     1.50   0.135    -.1082503    .8045153
+        Bahamas, The  |   -.667237   .2296749    -2.91   0.004    -1.117689    -.216785
+             Bahrain  |   .0610013   .2815508     0.22   0.828    -.4911927    .6131954
+          Bangladesh  |   .4934546   .2134309     2.31   0.021     .0748614    .9120479
+            Barbados  |  -1.063516   .2424151    -4.39   0.000    -1.538954   -.5880768
+             Belarus  |   -.212293   .3567172    -0.60   0.552    -.9119079    .4873219
+              Belize  |   -.082399   .2248446    -0.37   0.714    -.5233775    .3585794
+               Benin  |    .261174   .2402085     1.09   0.277     -.209937    .7322851
+              Bhutan  |   .3712628   .2198992     1.69   0.092    -.0600165     .802542
+             Bolivia  |   .0229396   .2159772     0.11   0.915    -.4006476    .4465267
+Bosnia and Herzego..  |  -.5365497   .2627592    -2.04   0.041    -1.051889   -.0212108
+            Botswana  |  -.0043652   .2296389    -0.02   0.985    -.4547466    .4460161
+              Brazil  |  -.0560795   .2246598    -0.25   0.803    -.4966955    .3845365
+   Brunei Darussalam  |  -.6324193   .3103622    -2.04   0.042     -1.24112   -.0237186
+            Bulgaria  |  -.2767093   .2262921    -1.22   0.222    -.7205268    .1671082
+        Burkina Faso  |   .4714059   .2456847     1.92   0.055    -.0104454    .9532572
+          Cabo Verde  |  -.0926602    .242022    -0.38   0.702     -.567328    .3820076
+              Canada  |  -.5502549   .2317894    -2.37   0.018    -1.004854   -.0956559
+               Chile  |  -.0700898   .2375232    -0.30   0.768    -.5359342    .3957547
+               China  |   .5324437   .2205177     2.41   0.016     .0999513    .9649361
+            Colombia  |   .0312755   .2142423     0.15   0.884    -.3889091    .4514602
+             Comoros  |  -.3866799   .2555175    -1.51   0.130     -.887816    .1144561
+    Congo, Dem. Rep.  |   .6068851   .2734618     2.22   0.027     .0705558    1.143214
+          Costa Rica  |  -.0490278   .2114838    -0.23   0.817    -.4638023    .3657467
+       Cote d'Ivoire  |   .3886655   .2573872     1.51   0.131    -.1161375    .8934684
+             Croatia  |  -.6613141   .2551585    -2.59   0.010    -1.161746   -.1608822
+             Czechia  |  -.4494064   .2204581    -2.04   0.042    -.8817819   -.0170309
+            Dominica  |  -.9972106   .2250075    -4.43   0.000    -1.438509   -.5559126
+  Dominican Republic  |   .3732047   .2181263     1.71   0.087    -.0545974    .8010069
+    Egypt, Arab Rep.  |   .1758439   .2222514     0.79   0.429    -.2600487    .6117365
+            Eswatini  |  -.1768876   .2230997    -0.79   0.428    -.6144438    .2606687
+            Ethiopia  |   .0540496   .4373566     0.12   0.902      -.80372    .9118192
+                Fiji  |  -.5648843   .2254776    -2.51   0.012    -1.007104   -.1226644
+         Gambia, The  |   .2696428   .2350169     1.15   0.251    -.1912862    .7305719
+             Georgia  |   .5418943   .2257293     2.40   0.016     .0991807    .9846078
+             Grenada  |  -.4317854   .2229489    -1.94   0.053     -.869046    .0054752
+           Guatemala  |  -.0337191   .2144564    -0.16   0.875    -.4543236    .3868855
+       Guinea-Bissau  |   .1875656   .3529789     0.53   0.595    -.5047175    .8798487
+              Guyana  |  -.0543964   .2262678    -0.24   0.810    -.4981662    .3893734
+               Haiti  |  -.2214144   .2558617    -0.87   0.387    -.7232254    .2803966
+            Honduras  |   .2496302   .2171974     1.15   0.251    -.1763502    .6756106
+Hong Kong SAR, China  |  -.4111615   .2438031    -1.69   0.092    -.8893226    .0669995
+             Hungary  |  -.5658821   .2336939    -2.42   0.016    -1.024216   -.1075478
+           Indonesia  |   .3768667   .2214974     1.70   0.089    -.0575469    .8112804
+  Iran, Islamic Rep.  |   .4891831   .3942636     1.24   0.215    -.2840698    1.262436
+                Iraq  |   .6681368   .3282623     2.04   0.042     .0243295    1.311944
+              Israel  |   .0902831   .2941886     0.31   0.759    -.4866969    .6672631
+             Jamaica  |  -.8265098   .2201589    -3.75   0.000    -1.258299   -.3947212
+               Japan  |  -.9068183   .2398885    -3.78   0.000    -1.377302   -.4363347
+              Jordan  |  -.0833481   .2157474    -0.39   0.699    -.5064847    .3397885
+               Kenya  |   .0493372   .2158415     0.23   0.819    -.3739839    .4726583
+         Korea, Rep.  |   -.155727   .2100099    -0.74   0.458    -.5676108    .2561568
+              Kosovo  |   .1479216   .2803532     0.53   0.598    -.4019237    .6977668
+              Kuwait  |  -.3603156   .2811133    -1.28   0.200    -.9116516    .1910204
+     Kyrgyz Republic  |  -.1518275   .2125451    -0.71   0.475    -.5686836    .2650285
+             Lao PDR  |   .4086461   .2632047     1.55   0.121    -.1075666    .9248588
+             Lebanon  |  -.0441187   .2937148    -0.15   0.881    -.6201695    .5319321
+             Lesotho  |  -.2654599   .2340303    -1.13   0.257     -.724454    .1935342
+             Liberia  |  -.2273263   .2579393    -0.88   0.378     -.733212    .2785594
+               Libya  |   1.582338   .5250075     3.01   0.003     .5526627    2.612014
+    Macao SAR, China  |   .5148069   .2634874     1.95   0.051    -.0019602    1.031574
+          Madagascar  |   .2711153   .2311015     1.17   0.241    -.1821346    .7243652
+            Malaysia  |    .159786   .2335237     0.68   0.494    -.2982145    .6177865
+            Maldives  |   .5888946   .2369852     2.48   0.013     .1241053    1.053684
+                Mali  |   .0034892   .2743464     0.01   0.990    -.5345751    .5415535
+          Mauritania  |  -.2558641   .2376793    -1.08   0.282    -.7220148    .2102866
+           Mauritius  |   .1308767   .2142155     0.61   0.541    -.2892554    .5510088
+              Mexico  |  -.5959036   .2185007    -2.73   0.006     -1.02444   -.1673671
+             Moldova  |   .1876216   .2247285     0.83   0.404    -.2531293    .6283724
+            Mongolia  |   .5511856   .2297106     2.40   0.017     .1006636    1.001708
+          Montenegro  |   -.021546   .2620892    -0.08   0.934    -.5355707    .4924787
+          Mozambique  |   .3825265   .2322012     1.65   0.100    -.0728803    .8379332
+             Myanmar  |   .9014394   .2402356     3.75   0.000     .4302751    1.372604
+             Namibia  |  -.2416329   .2256226    -1.07   0.284    -.6841372    .2008714
+         Netherlands  |   -1.39422   .2555447    -5.46   0.000    -1.895409   -.8930303
+         New Zealand  |  -.2034184    .229373    -0.89   0.375    -.6532782    .2464415
+           Nicaragua  |  -.0242623   .2260105    -0.11   0.915    -.4675275    .4190028
+               Niger  |   .4452991   .2657444     1.68   0.094    -.0758946    .9664928
+             Nigeria  |   .4073302   .2309312     1.76   0.078    -.0455857    .8602461
+     North Macedonia  |  -.2627199   .2328724    -1.13   0.259    -.7194431    .1940033
+              Norway  |   -.668907   .3273292    -2.04   0.041    -1.310884   -.0269297
+                Oman  |  -.0721265   .2808477    -0.26   0.797    -.6229415    .4786886
+            Pakistan  |   .1883226   .2395698     0.79   0.432    -.2815359    .6581812
+              Panama  |  -.0826431   .3079599    -0.27   0.788    -.6866323     .521346
+    Papua New Guinea  |  -.1809272   .2275232    -0.80   0.427    -.6271591    .2653048
+            Paraguay  |  -.4882479   .2179441    -2.24   0.025    -.9156927   -.0608032
+                Peru  |   .0864356   .2137935     0.40   0.686    -.3328688      .50574
+         Philippines  |   .2626372   .2193216     1.20   0.231    -.1675093    .6927838
+               Qatar  |   .0093412   .3080142     0.03   0.976    -.5947544    .6134369
+             Romania  |   .2355237   .2319792     1.02   0.310    -.2194476     .690495
+  Russian Federation  |   -.179486   .2833537    -0.63   0.527     -.735216     .376244
+              Rwanda  |   .7627521    .215611     3.54   0.000     .3398831    1.185621
+               Samoa  |  -.3947773    .225142    -1.75   0.080    -.8363392    .0467845
+Sao Tome and Princ..  |  -.0096706   .2190343    -0.04   0.965    -.4392535    .4199123
+             Senegal  |   .1685894   .2832934     0.60   0.552    -.3870224    .7242012
+              Serbia  |  -.4752949   .7302152    -0.65   0.515    -1.907436    .9568463
+          Seychelles  |   .0594626   .2375432     0.25   0.802     -.406421    .5253463
+        Sierra Leone  |    .601783   .2509155     2.40   0.017     .1096727    1.093893
+           Singapore  |  -.1569944   .2263428    -0.69   0.488    -.6009113    .2869225
+     Solomon Islands  |  -.1176554   .2622028    -0.45   0.654     -.631903    .3965923
+        South Africa  |  -.2562757   .2175891    -1.18   0.239    -.6830243    .1704728
+         South Sudan  |   -.059041   .7271799    -0.08   0.935    -1.485229    1.367147
+           Sri Lanka  |   .3383363   .2317321     1.46   0.144    -.1161504     .792823
+ St. Kitts and Nevis  |  -.4509734   .2252877    -2.00   0.045    -.8928209   -.0091259
+           St. Lucia  |  -.7816454   .2251669    -3.47   0.001    -1.223256   -.3400348
+St. Vincent and th..  |  -.5830966    .219129    -2.66   0.008    -1.012865   -.1533278
+            Suriname  |   .0815364   .2825771     0.29   0.773    -.4726704    .6357433
+              Sweden  |  -.5432311   .3097528    -1.75   0.080    -1.150737    .0642743
+         Switzerland  |  -.5046886   .2508314    -2.01   0.044    -.9966339   -.0127432
+          Tajikistan  |   .6011981   .2634848     2.28   0.023     .0844362     1.11796
+            Tanzania  |   .5121962   .2205427     2.32   0.020     .0796549    .9447375
+            Thailand  |  -.3142119   .2204649    -1.43   0.154    -.7466007    .1181769
+         Timor-Leste  |    .461885   .3105959     1.49   0.137    -.1472741    1.071044
+                Togo  |    .457029   .2732493     1.67   0.095    -.0788835    .9929416
+               Tonga  |  -.6184696   .2813322    -2.20   0.028    -1.170235   -.0667044
+ Trinidad and Tobago  |  -.2406026   .2429256    -0.99   0.322    -.7170427    .2358375
+              Uganda  |   .5194336   .2288722     2.27   0.023     .0705559    .9683113
+             Ukraine  |   .2563436   .2461889     1.04   0.298    -.2264966    .7391838
+             Uruguay  |  -.1850723    .226731    -0.82   0.414    -.6297505    .2596059
+          Uzbekistan  |   .8971798   .3104375     2.89   0.004     .2883316    1.506028
+             Vanuatu  |  -.2631212   .3076549    -0.86   0.393    -.8665122    .3402698
+       Venezuela, RB  |   .9700669   .7309191     1.33   0.185    -.4634548    2.403589
+            Viet Nam  |     .46643   .2225057     2.10   0.036     .0300387    .9028212
+  West Bank and Gaza  |  -.4449746   .2432161    -1.83   0.067    -.9219844    .0320351
+         Yemen, Rep.  |   .3475271   .2713056     1.28   0.200    -.1845734    .8796277
+              Zambia  |   .5016031   .2255002     2.22   0.026     .0593388    .9438675
+            Zimbabwe  |   .3314401   .7270214     0.46   0.649    -1.094437    1.757317
+                      |
+                _cons |   2.047544   .1952257    10.49   0.000     1.664656    2.430432
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg8.xml", replace
+Output/Reg8.xml
+dir : seeout
+
+.         
+.         reg log_gdp_growth log_inflation real_interest_log deposit_interest_rate  i.ye
+> ar i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     2,022
+-------------+----------------------------------   F(161, 1860)    =      4.57
+       Model |   372.06934       161  2.31098969   Prob > F        =    0.0000
+    Residual |  939.885462     1,860  .505314765   R-squared       =    0.2836
+-------------+----------------------------------   Adj R-squared   =    0.2216
+       Total |   1311.9548     2,021  .649161209   Root MSE        =    .71085
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |   .0134476   .0282419     0.48   0.634    -.0419416    .0688367
+    real_interest_log |  -.0027585   .0242674    -0.11   0.910    -.0503527    .0448358
+deposit_interest_rate |  -.0353144   .0078583    -4.49   0.000    -.0507264   -.0199024
+                      |
+                 year |
+                2001  |  -.4027327    .120981    -3.33   0.001    -.6400055     -.16546
+                2002  |  -.4135556   .1188325    -3.48   0.001    -.6466146   -.1804965
+                2003  |  -.0760297   .1196559    -0.64   0.525    -.3107037    .1586443
+                2004  |   .0077509   .1202447     0.06   0.949    -.2280778    .2435797
+                2005  |  -.0892674   .1190361    -0.75   0.453    -.3227258    .1441909
+                2006  |  -.0464169   .1180472    -0.39   0.694    -.2779358     .185102
+                2007  |  -.0508793   .1177332    -0.43   0.666    -.2817824    .1800237
+                2008  |  -.3008652   .1254039    -2.40   0.017    -.5468123    -.054918
+                2009  |   -.766989   .1284852    -5.97   0.000    -1.018979   -.5149986
+                2010  |  -.2632635   .1206267    -2.18   0.029    -.4998414   -.0266856
+                2011  |  -.3930698   .1215352    -3.23   0.001    -.6314296     -.15471
+                2012  |  -.6347898    .117874    -5.39   0.000    -.8659691   -.4036105
+                2013  |  -.5648306   .1167875    -4.84   0.000     -.793879   -.3357822
+                2014  |  -.4815889   .1178884    -4.09   0.000    -.7127964   -.2503815
+                2015  |  -.5805088   .1206015    -4.81   0.000    -.8170373   -.3439803
+                2016  |   -.470777   .1215865    -3.87   0.000    -.7092374   -.2323167
+                2017  |  -.4639719   .1211953    -3.83   0.000     -.701665   -.2262789
+                2018  |   -.554178   .1238223    -4.48   0.000    -.7970233   -.3113326
+                2019  |  -.6831427   .1235453    -5.53   0.000    -.9254448   -.4408407
+                2020  |  -1.028154   .2043553    -5.03   0.000    -1.428944    -.627364
+                2021  |  -.1367253   .1370264    -1.00   0.319    -.4054671    .1320164
+                2022  |  -.0809009   .1463621    -0.55   0.581    -.3679522    .2061503
+                2023  |  -.4723418   .1354018    -3.49   0.000    -.7378973   -.2067863
+                      |
+      country_encoded |
+             Algeria  |  -.2335692   .2448672    -0.95   0.340    -.7138127    .2466743
+              Angola  |   .0212489   .2542558     0.08   0.933    -.4774078    .5199055
+ Antigua and Barbuda  |  -.1893324   .2230613    -0.85   0.396    -.6268092    .2481443
+             Armenia  |   .6371162   .2199924     2.90   0.004     .2056583    1.068574
+               Aruba  |  -1.017528   .2492841    -4.08   0.000    -1.506434   -.5286219
+           Australia  |  -.2933777   .2203836    -1.33   0.183    -.7256029    .1388475
+          Azerbaijan  |    .441624   .2329931     1.90   0.058    -.0153314    .8985794
+        Bahamas, The  |   -.700856   .2310433    -3.03   0.002    -1.153987   -.2477245
+             Bahrain  |   .0459369    .283402     0.16   0.871    -.5098824    .6017562
+          Bangladesh  |   .4278369   .2141541     2.00   0.046     .0078293    .8478444
+            Barbados  |  -1.056994   .2440405    -4.33   0.000    -1.535616   -.5783716
+             Belarus  |  -.2508472    .358874    -0.70   0.485    -.9546854     .452991
+              Belize  |  -.1057995   .2262978    -0.47   0.640    -.5496239    .3380249
+               Benin  |   .2010197   .2412486     0.83   0.405    -.2721267    .6741662
+              Bhutan  |   .2932108   .2151892     1.36   0.173     -.128827    .7152486
+             Bolivia  |  -.0195277   .2171593    -0.09   0.928    -.4454293    .4063738
+Bosnia and Herzego..  |  -.5724883   .2642942    -2.17   0.030    -1.090833   -.0541439
+            Botswana  |  -.0455896   .2309017    -0.20   0.844    -.4984433     .407264
+              Brazil  |  -.0928857   .2259443    -0.41   0.681    -.5360168    .3502454
+   Brunei Darussalam  |  -.6736709   .3122813    -2.16   0.031     -1.28613   -.0612123
+            Bulgaria  |  -.2630932   .2277885    -1.15   0.248    -.7098412    .1836548
+        Burkina Faso  |   .4112474   .2467287     1.67   0.096    -.0726467    .8951416
+          Cabo Verde  |  -.0954165   .2436577    -0.39   0.695    -.5732877    .3824547
+              Canada  |   -.591441   .2330331    -2.54   0.011    -1.048475   -.1344072
+               Chile  |  -.0767941   .2391067    -0.32   0.748    -.5457397    .3921516
+               China  |   .4901523   .2216854     2.21   0.027      .055374    .9249306
+            Colombia  |  -.0020244   .2155133    -0.01   0.993    -.4246978     .420649
+             Comoros  |  -.4585332   .2565681    -1.79   0.074     -.961725    .0446585
+    Congo, Dem. Rep.  |   .5916751   .2752496     2.15   0.032     .0518444    1.131506
+          Costa Rica  |   -.063415   .2128831    -0.30   0.766    -.4809299    .3540999
+       Cote d'Ivoire  |   .3239128   .2584446     1.25   0.210    -.1829592    .8307847
+             Croatia  |  -.6859399   .2567771    -2.67   0.008    -1.189542   -.1823383
+             Czechia  |  -.4718658   .2218439    -2.13   0.034     -.906955   -.0367766
+            Dominica  |  -.9886829   .2265237    -4.36   0.000     -1.43295   -.5444155
+  Dominican Republic  |   .3401257   .2194232     1.55   0.121     -.090216    .7704673
+    Egypt, Arab Rep.  |   .1269627   .2233344     0.57   0.570    -.3110496     .564975
+            Eswatini  |  -.2384095   .2240023    -1.06   0.287    -.6777318    .2009127
+            Ethiopia  |   .0240491   .4401901     0.05   0.956    -.8392694    .8873677
+                Fiji  |  -.5642366   .2270041    -2.49   0.013    -1.009446   -.1190271
+         Gambia, The  |   .2609545    .236564     1.10   0.270    -.2030043    .7249133
+             Georgia  |   .5656503   .2271427     2.49   0.013     .1201689    1.011132
+             Grenada  |   -.351448   .2234805    -1.57   0.116    -.7897469     .086851
+           Guatemala  |  -.0970516   .2152817    -0.45   0.652    -.5192707    .3251674
+       Guinea-Bissau  |   .1345758   .3550047     0.38   0.705    -.5616737    .8308252
+              Guyana  |  -.0269657   .2276581    -0.12   0.906    -.4734579    .4195265
+               Haiti  |  -.2904141   .2568771    -1.13   0.258    -.7942117    .2133836
+            Honduras  |   .2315689   .2186064     1.06   0.290    -.1971709    .6603086
+Hong Kong SAR, China  |   -.144436   .2354899    -0.61   0.540    -.6062882    .3174161
+             Hungary  |  -.5251824   .2350493    -2.23   0.026    -.9861705   -.0641942
+           Indonesia  |    .317681    .222428     1.43   0.153    -.1185537    .7539157
+  Iran, Islamic Rep.  |   .4194446   .3963403     1.06   0.290    -.3578739    1.196763
+                Iraq  |   .5797091   .3296906     1.76   0.079    -.0668934    1.226312
+              Israel  |    .065667    .296065     0.22   0.824    -.5149876    .6463216
+             Jamaica  |  -.8484192   .2215684    -3.83   0.000    -1.282968   -.4138704
+               Japan  |   -.977338   .2406562    -4.06   0.000    -1.449323   -.5053532
+              Jordan  |  -.0938202   .2171925    -0.43   0.666    -.5197869    .3321466
+               Kenya  |  -.0151304   .2166334    -0.07   0.944    -.4400005    .4097397
+         Korea, Rep.  |  -.2180893   .2107527    -1.03   0.301     -.631426    .1952474
+              Kosovo  |   .1318419   .2822105     0.47   0.640    -.4216406    .6853244
+              Kuwait  |  -.4306097   .2824415    -1.52   0.128    -.9845454     .123326
+     Kyrgyz Republic  |  -.1746879   .2138778    -0.82   0.414    -.5941537    .2447778
+             Lao PDR  |   .3643529   .2647341     1.38   0.169    -.1548543    .8835601
+             Lebanon  |  -.0388595   .2956735    -0.13   0.895    -.6187463    .5410274
+             Lesotho  |  -.3197237   .2351648    -1.36   0.174    -.7809383     .141491
+             Liberia  |   .0208106   .2513457     0.08   0.934    -.4721387    .5137598
+               Libya  |   1.520738   .5283412     2.88   0.004     .4845339    2.556942
+    Macao SAR, China  |   .5479237   .2651312     2.07   0.039     .0279377     1.06791
+          Madagascar  |   .2428691   .2324988     1.04   0.296    -.2131168     .698855
+            Malaysia  |   .1197184    .234841     0.51   0.610    -.3408611    .5802979
+            Maldives  |   .6147537   .2385044     2.58   0.010     .1469893    1.082518
+                Mali  |   -.044339   .2757751    -0.16   0.872    -.5852001    .4965221
+          Mauritania  |  -.2307743   .2391969    -0.96   0.335    -.6998969    .2383483
+           Mauritius  |    .086527    .215355     0.40   0.688    -.3358358    .5088899
+              Mexico  |  -.6445767   .2195238    -2.94   0.003    -1.075116   -.2140378
+Micronesia, Fed. S..  |  -.7271857   .2451213    -2.97   0.003    -1.207928   -.2464438
+             Moldova  |   .1641791   .2261304     0.73   0.468    -.2793168    .6076751
+            Mongolia  |   .5769972   .2311345     2.50   0.013     .1236869    1.030308
+          Montenegro  |     .06106   .2560646     0.24   0.812    -.4411442    .5632642
+          Mozambique  |   .4913174    .231971     2.12   0.034     .0363665    .9462683
+             Myanmar  |     .86316   .2416306     3.57   0.000     .3892644    1.337056
+             Namibia  |  -.2555548   .2271112    -1.13   0.261    -.7009743    .1898648
+         Netherlands  |  -1.189283   .2518435    -4.72   0.000    -1.683209   -.6953576
+         New Zealand  |  -.2694763   .2302527    -1.17   0.242    -.7210571    .1821046
+           Nicaragua  |   -.035872   .2275095    -0.16   0.875    -.4820729    .4103288
+               Niger  |   .4344691   .2674215     1.62   0.104    -.0900087    .9589469
+             Nigeria  |   .3455802   .2318694     1.49   0.136    -.1091713    .8003317
+     North Macedonia  |  -.2937612   .2342888    -1.25   0.210    -.7532578    .1657353
+              Norway  |  -.7294206   .3291582    -2.22   0.027    -1.374979   -.0838623
+                Oman  |  -.1268834   .2823907    -0.45   0.653    -.6807194    .4269526
+            Pakistan  |   .1213913   .2404891     0.50   0.614    -.3502656    .5930482
+              Panama  |  -.0724324   .3100048    -0.23   0.815    -.6804262    .5355614
+    Papua New Guinea  |  -.2449162    .228429    -1.07   0.284    -.6929203     .203088
+            Paraguay  |  -.5483736   .2188675    -2.51   0.012    -.9776253   -.1191219
+                Peru  |   .0542061   .2150887     0.25   0.801    -.3676345    .4760468
+         Philippines  |   .2040064   .2202462     0.93   0.354    -.2279493    .6359622
+               Qatar  |  -.0600482   .3095681    -0.19   0.846    -.6671855    .5470891
+             Romania  |   .1996085   .2332913     0.86   0.392    -.2579318    .6571487
+  Russian Federation  |  -.2322351   .2848395    -0.82   0.415    -.7908737    .3264035
+              Rwanda  |    .711346   .2166541     3.28   0.001     .2864353    1.136257
+               Samoa  |  -.4502861   .2262047    -1.99   0.047    -.8939278   -.0066444
+          San Marino  |   -1.17392   .2724436    -4.31   0.000    -1.708248   -.6395931
+Sao Tome and Princ..  |   .0453384   .2199835     0.21   0.837    -.3861022    .4767789
+             Senegal  |    .111025   .2847197     0.39   0.697    -.4473787    .6694288
+              Serbia  |  -.2581294   .5331181    -0.48   0.628    -1.303702    .7874432
+          Seychelles  |   .1219771   .2385955     0.51   0.609    -.3459661    .5899202
+        Sierra Leone  |   .5862616   .2525363     2.32   0.020     .0909772    1.081546
+           Singapore  |  -.0265733   .2253779    -0.12   0.906    -.4685936     .415447
+     Solomon Islands  |  -.1413245   .2638992    -0.54   0.592    -.6588941    .3762452
+        South Africa  |  -.3120116   .2185412    -1.43   0.154    -.7406235    .1166002
+         South Sudan  |   -.108235   .7318929    -0.15   0.882    -1.543653    1.327183
+           Sri Lanka  |    .273762   .2326231     1.18   0.239    -.1824678    .7299919
+ St. Kitts and Nevis  |  -.3968422   .2263759    -1.75   0.080    -.8408198    .0471353
+           St. Lucia  |  -.7572345   .2266032    -3.34   0.001    -1.201658   -.3128111
+St. Vincent and th..  |  -.5276706   .2201507    -2.40   0.017     -.959439   -.0959021
+            Suriname  |  -.0163143   .2832548    -0.06   0.954    -.5718451    .5392165
+              Sweden  |  -.5533487    .311785    -1.77   0.076    -1.164834    .0581365
+         Switzerland  |  -.5646535   .2519299    -2.24   0.025    -1.058749   -.0705584
+          Tajikistan  |   .5728948   .2651496     2.16   0.031     .0528727    1.092917
+            Tanzania  |   .4690551   .2217543     2.12   0.035     .0341417    .9039686
+            Thailand  |  -.3604642     .22158    -1.63   0.104    -.7950357    .0741074
+         Timor-Leste  |   .3458185   .3112492     1.11   0.267    -.2646159    .9562529
+                Togo  |   .4144256   .2747689     1.51   0.132    -.1244622    .9533133
+               Tonga  |  -.6747948   .2827951    -2.39   0.017    -1.229424   -.1201656
+ Trinidad and Tobago  |  -.2859246   .2442686    -1.17   0.242    -.7649941    .1931449
+              Uganda  |   .4820035    .230207     2.09   0.036     .0305123    .9334946
+             Ukraine  |    .216807   .2475982     0.88   0.381    -.2687926    .7024067
+             Uruguay  |  -.2139899   .2281095    -0.94   0.348    -.6613674    .2333877
+          Uzbekistan  |   .8452185   .3121007     2.71   0.007     .2331142    1.457323
+             Vanuatu  |  -.2796924   .3096959    -0.90   0.367    -.8870804    .3276956
+       Venezuela, RB  |   .8868072   .7355011     1.21   0.228    -.5556872    2.329302
+            Viet Nam  |   .4437628   .2239227     1.98   0.048     .0045966     .882929
+  West Bank and Gaza  |   -.508901   .2442918    -2.08   0.037    -.9880158   -.0297862
+         Yemen, Rep.  |   .2793902   .2724816     1.03   0.305    -.2550118    .8137921
+              Zambia  |   .4790013   .2269101     2.11   0.035      .033976    .9240265
+            Zimbabwe  |   .2953407   .7318015     0.40   0.687    -1.139898    1.730579
+                      |
+                _cons |   2.112813   .1942618    10.88   0.000     1.731819    2.493807
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg9.xml", replace
+Output/Reg9.xml
+dir : seeout
+
+.         
+.         reg log_gdp_growth log_inflation real_interest_log i.year i.country_encoded
+
+      Source |       SS           df       MS      Number of obs   =     2,200
+-------------+----------------------------------   F(169, 2030)    =      4.71
+       Model |   392.40553       169  2.32192621   Prob > F        =    0.0000
+    Residual |  1001.42228     2,030  .493311466   R-squared       =    0.2815
+-------------+----------------------------------   Adj R-squared   =    0.2217
+       Total |  1393.82781     2,199  .633846205   Root MSE        =    .70236
+
+---------------------------------------------------------------------------------------
+       log_gdp_growth | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+        log_inflation |  -.0145506   .0261753    -0.56   0.578    -.0658839    .0367827
+    real_interest_log |   -.022207   .0226675    -0.98   0.327    -.0666609     .022247
+                      |
+                 year |
+                2001  |  -.4368414   .1122955    -3.89   0.000    -.6570679   -.2166149
+                2002  |   -.397417   .1106372    -3.59   0.000    -.6143912   -.1804428
+                2003  |   -.045676   .1107796    -0.41   0.680    -.2629295    .1715776
+                2004  |   .0888365   .1095416     0.81   0.417    -.1259891    .3036621
+                2005  |  -.0021957   .1082834    -0.02   0.984    -.2145539    .2101624
+                2006  |    .035115   .1073258     0.33   0.744    -.1753653    .2455953
+                2007  |   .0406154    .107847     0.38   0.707     -.170887    .2521178
+                2008  |  -.2290062   .1142591    -2.00   0.045    -.4530835   -.0049289
+                2009  |  -.6368134   .1182474    -5.39   0.000    -.8687122   -.4049145
+                2010  |  -.1293877   .1098934    -1.18   0.239    -.3449033    .0861279
+                2011  |  -.2706588   .1096569    -2.47   0.014    -.4857106   -.0556069
+                2012  |  -.4799262    .106484    -4.51   0.000    -.6887555   -.2710968
+                2013  |  -.4087059   .1048896    -3.90   0.000    -.6144085   -.2030034
+                2014  |  -.3553902   .1058784    -3.36   0.001    -.5630319   -.1477484
+                2015  |   -.440845   .1088715    -4.05   0.000    -.6543564   -.2273336
+                2016  |  -.3535329   .1093251    -3.23   0.001     -.567934   -.1391317
+                2017  |  -.3225329   .1084553    -2.97   0.003    -.5352282   -.1098376
+                2018  |  -.3928136   .1107524    -3.55   0.000    -.6100138   -.1756134
+                2019  |  -.5339391   .1107528    -4.82   0.000    -.7511401    -.316738
+                2020  |  -.9000249   .1861159    -4.84   0.000    -1.265023   -.5350268
+                2021  |   .0754831   .1208578     0.62   0.532    -.1615351    .3125012
+                2022  |   .0540029    .132908     0.41   0.685    -.2066475    .3146532
+                2023  |  -.3386197   .1233593    -2.74   0.006    -.5805436   -.0966957
+                      |
+      country_encoded |
+             Albania  |  -.1635164   .2791845    -0.59   0.558    -.7110345    .3840016
+             Algeria  |  -.3309192   .3020204    -1.10   0.273    -.9232213     .261383
+              Angola  |  -.2404542   .3070066    -0.78   0.434    -.8425351    .3616266
+ Antigua and Barbuda  |  -.3083237   .2857605    -1.08   0.281    -.8687381    .2520908
+             Armenia  |   .3239265   .2807227     1.15   0.249    -.2266082    .8744611
+               Aruba  |  -1.134514   .3065512    -3.70   0.000    -1.735702   -.5333266
+           Australia  |  -.4219971   .2840294    -1.49   0.138    -.9790166    .1350223
+          Azerbaijan  |   .1109111   .2903659     0.38   0.703    -.4585351    .6803573
+        Bahamas, The  |  -.8123169   .2926212    -2.78   0.006    -1.386186   -.2384477
+             Bahrain  |  -.0459769    .334068    -0.14   0.891    -.7011287    .6091749
+          Bangladesh  |   .1754027   .2774934     0.63   0.527    -.3687988    .7196043
+            Barbados  |   -1.14078   .3013519    -3.79   0.000    -1.731771   -.5497885
+             Belarus  |  -.6193935   .3956342    -1.57   0.118    -1.395285    .1564979
+              Belize  |  -.2793911   .2884348    -0.97   0.333    -.8450502     .286268
+               Benin  |  -.1001664   .2991086    -0.33   0.738    -.6867582    .4864255
+              Bhutan  |   .1564431   .2787181     0.56   0.575    -.3901603    .7030465
+             Bolivia  |  -.1761489   .2808481    -0.63   0.531    -.7269295    .3746316
+Bosnia and Herzego..  |  -.7206976   .3190471    -2.26   0.024    -1.346392   -.0950037
+            Botswana  |  -.2446091   .2908191    -0.84   0.400    -.8149441     .325726
+              Brazil  |  -.4668278   .2817198    -1.66   0.098    -1.019318    .0856623
+   Brunei Darussalam  |  -.7183658   .3356605    -2.14   0.032    -1.376641   -.0600907
+            Bulgaria  |  -.3538427   .2894579    -1.22   0.222    -.9215082    .2138229
+        Burkina Faso  |   .1025551   .3032793     0.34   0.735    -.4922161    .6973262
+             Burundi  |  -.5233857   .2912818    -1.80   0.073    -1.094628    .0478568
+          Cabo Verde  |  -.2261371   .3012593    -0.75   0.453    -.8169467    .3646725
+              Canada  |  -.6430011   .2935652    -2.19   0.029    -1.218722   -.0672805
+               Chile  |  -.2445448   .2982955    -0.82   0.412    -.8295419    .3404524
+               China  |   .3792478   .2859708     1.33   0.185     -.181579    .9400745
+            Colombia  |  -.2305774   .2786999    -0.83   0.408     -.777145    .3159903
+             Comoros  |  -.5197684   .3110597    -1.67   0.095    -1.129798    .0902612
+    Congo, Dem. Rep.  |   .2385091   .3163421     0.75   0.451      -.38188    .8588983
+          Costa Rica  |  -.2652467   .2769148    -0.96   0.338    -.8083136    .2778202
+       Cote d'Ivoire  |   .0129845   .3121809     0.04   0.967    -.5992438    .6252129
+             Croatia  |  -.7291394   .3115113    -2.34   0.019    -1.340055   -.1182241
+             Czechia  |  -.5333019   .2848354    -1.87   0.061    -1.091902    .0252982
+            Dominica  |  -1.096616   .2886501    -3.80   0.000    -1.662697   -.5305343
+  Dominican Republic  |   .0470868   .2804945     0.17   0.867    -.5030002    .5971739
+    Egypt, Arab Rep.  |   -.132788   .2845063    -0.47   0.641    -.6907427    .4251668
+            Eswatini  |  -.3860036   .2854982    -1.35   0.177    -.9459035    .1738964
+            Ethiopia  |  -.0776421   .4722754    -0.16   0.869    -1.003837    .8485529
+                Fiji  |  -.6791781   .2888423    -2.35   0.019    -1.245636   -.1127198
+         Gambia, The  |  -.1104893   .2907765    -0.38   0.704    -.6807408    .4597621
+             Georgia  |   .2069594   .2850371     0.73   0.468    -.3520362    .7659551
+             Grenada  |  -.4613305   .2865962    -1.61   0.108    -1.023384    .1007229
+           Guatemala  |  -.2733824    .278603    -0.98   0.327      -.81976    .2729952
+       Guinea-Bissau  |  -.1651824   .3937539    -0.42   0.675    -.9373863    .6070215
+              Guyana  |   -.094328   .2877037    -0.33   0.743    -.6585533    .4698974
+               Haiti  |  -.5598302   .2976952    -1.88   0.060     -1.14365    .0239896
+            Honduras  |  -.0833724    .278634    -0.30   0.765    -.6298109    .4630661
+Hong Kong SAR, China  |  -.1990982   .2945651    -0.68   0.499    -.7767795    .3785832
+             Hungary  |  -.7391938   .2949832    -2.51   0.012    -1.317695   -.1606923
+             Iceland  |  -.2456767   .2831967    -0.87   0.386    -.8010632    .3097098
+               India  |   .2058902   .2811631     0.73   0.464     -.345508    .7572885
+           Indonesia  |   .0345675   .2835394     0.12   0.903     -.521491    .5906261
+  Iran, Islamic Rep.  |  -.0531792   .4249125    -0.13   0.900    -.8864893    .7801309
+                Iraq  |    .365183   .3710852     0.98   0.325    -.3625644     1.09293
+              Israel  |  -.0518007   .3453753    -0.15   0.881    -.7291277    .6255264
+               Italy  |  -1.058045   .2904168    -3.64   0.000    -1.627591    -.488499
+             Jamaica  |  -1.072831   .2829399    -3.79   0.000    -1.627714   -.5179484
+               Japan  |  -1.044559   .3015975    -3.46   0.001    -1.636032   -.4530863
+              Jordan  |  -.2634997   .2820442    -0.93   0.350     -.816626    .2896265
+               Kenya  |  -.2431173   .2791766    -0.87   0.384    -.7906197    .3043852
+         Korea, Rep.  |  -.3643785    .277204    -1.31   0.189    -.9080125    .1792554
+              Kosovo  |   .0067739   .3322622     0.02   0.984    -.6448365    .6583843
+              Kuwait  |  -.5191035   .3326765    -1.56   0.119    -1.171526    .1333195
+     Kyrgyz Republic  |  -.2616862   .2768867    -0.95   0.345    -.8046979    .2813255
+             Lao PDR  |   .2345941   .3169874     0.74   0.459    -.3870604    .8562487
+             Lebanon  |  -.3072069   .3434388    -0.89   0.371    -.9807361    .3663223
+             Lesotho  |  -.4409183   .2942951    -1.50   0.134     -1.01807    .1362337
+             Liberia  |  -.0996769   .3056056    -0.33   0.744    -.6990101    .4996563
+               Libya  |   1.405533   .5523779     2.54   0.011     .3222467     2.48882
+    Macao SAR, China  |   .4707584   .3194564     1.47   0.141    -.1557382    1.097255
+          Madagascar  |  -.1901962   .2838464    -0.67   0.503    -.7468568    .3664645
+              Malawi  |  -.1368222   .2800052    -0.49   0.625    -.6859498    .4123055
+            Malaysia  |  -.0110827   .2955648    -0.04   0.970    -.5907246    .5685592
+            Maldives  |   .4422869    .297489     1.49   0.137    -.1411286    1.025702
+                Mali  |   -.371013   .3265514    -1.14   0.256    -1.011424    .2693978
+               Malta  |  -.5450812   .3072183    -1.77   0.076    -1.147577    .0574149
+          Mauritania  |  -.4380226    .296704    -1.48   0.140    -1.019899    .1438534
+           Mauritius  |  -.1548141   .2786974    -0.56   0.579    -.7013768    .3917486
+              Mexico  |  -.7606397   .2833288    -2.68   0.007    -1.316285    -.204994
+Micronesia, Fed. S..  |    -.76702   .3016632    -2.54   0.011    -1.358622   -.1754183
+             Moldova  |  -.2041847   .2832201    -0.72   0.471    -.7596171    .3512477
+            Mongolia  |   .1605328   .2851233     0.56   0.573    -.3986319    .7196975
+          Montenegro  |  -.0678761   .3117021    -0.22   0.828    -.6791654    .5434133
+          Mozambique  |   .1324678   .2874589     0.46   0.645    -.4312773    .6962129
+             Myanmar  |   .5368126   .2967381     1.81   0.071    -.0451304    1.118756
+             Namibia  |  -.4652445    .288101    -1.61   0.106    -1.030249    .0997599
+         Netherlands  |  -1.295559   .3095236    -4.19   0.000    -1.902576   -.6885418
+         New Zealand  |  -.4505106   .2918024    -1.54   0.123    -1.022774    .1217529
+           Nicaragua  |  -.1548003   .2879549    -0.54   0.591    -.7195183    .4099177
+               Niger  |   .0997412   .3195978     0.31   0.755    -.5270326    .7265151
+             Nigeria  |   .0240783   .2885741     0.08   0.934     -.541854    .5900105
+     North Macedonia  |  -.4932892    .294758    -1.67   0.094    -1.071349    .0847705
+              Norway  |   -.824531   .3716538    -2.22   0.027    -1.553394   -.0956684
+                Oman  |  -.2629503   .3334955    -0.79   0.431    -.9169793    .3910788
+            Pakistan  |  -.0964943   .2977284    -0.32   0.746    -.6803794    .4873908
+              Panama  |   .1364121    .280089     0.49   0.626    -.4128799     .685704
+    Papua New Guinea  |  -.2973933   .2884163    -1.03   0.303    -.8630162    .2682296
+            Paraguay  |  -.7274615   .2806093    -2.59   0.010    -1.277774   -.1771493
+                Peru  |  -.0950258   .2787492    -0.34   0.733    -.6416902    .4516386
+         Philippines  |   .0652689   .2834673     0.23   0.818    -.4906481     .621186
+               Qatar  |  -.1957412   .3554553    -0.55   0.582    -.8928365    .5013541
+             Romania  |  -.1036228   .2915928    -0.36   0.722    -.6754751    .4682294
+  Russian Federation  |  -.4141202   .3341464    -1.24   0.215    -1.069426    .2411854
+              Rwanda  |   .4274484   .2786052     1.53   0.125    -.1189336    .9738304
+               Samoa  |  -.5809682   .2877973    -2.02   0.044    -1.145377   -.0165594
+          San Marino  |  -1.261212   .3246194    -3.89   0.000    -1.897834     -.62459
+Sao Tome and Princ..  |  -.2384481   .2794174    -0.85   0.394    -.7864229    .3095267
+             Senegal  |  -.2075439   .3335625    -0.62   0.534    -.8617045    .4466167
+              Serbia  |  -.5255509   .5562366    -0.94   0.345    -1.616405    .5653031
+          Seychelles  |  -.0085216   .2974605    -0.03   0.977    -.5918813     .574838
+        Sierra Leone  |   .2981479   .3056223     0.98   0.329    -.3012182     .897514
+           Singapore  |   -.071676   .2875506    -0.25   0.803    -.6356009     .492249
+     Solomon Islands  |  -.1770784   .2970401    -0.60   0.551    -.7596137    .4054569
+        South Africa  |  -.5572972   .2792788    -2.00   0.046       -1.105   -.0095943
+         South Sudan  |  -.1491181   .7436097    -0.20   0.841    -1.607436      1.3092
+           Sri Lanka  |  -.0051902   .2911285    -0.02   0.986    -.5761319    .5657516
+ St. Kitts and Nevis  |  -.5365373   .2887283    -1.86   0.063    -1.102772    .0296973
+           St. Lucia  |  -.8721776   .2888181    -3.02   0.003    -1.438588   -.3057668
+St. Vincent and th..  |  -.6319039   .2836454    -2.23   0.026     -1.18817   -.0756375
+            Suriname  |  -.2710304     .33287    -0.81   0.416    -.9238328    .3817721
+              Sweden  |  -.5707288   .3582301    -1.59   0.111    -1.273266    .1318081
+         Switzerland  |  -.6501258   .3093142    -2.10   0.036    -1.256732   -.0435194
+          Tajikistan  |   .3203791   .3163931     1.01   0.311    -.3001099    .9408681
+            Tanzania  |   .2326203   .2829319     0.82   0.411    -.3222469    .7874875
+            Thailand  |  -.4703642   .2857749    -1.65   0.100    -1.030807    .0900784
+         Timor-Leste  |   .2806334   .3560112     0.79   0.431     -.417552    .9788189
+                Togo  |   .0861329   .3252728     0.26   0.791    -.5517704    .7240363
+               Tonga  |  -.8256632   .3329988    -2.48   0.013    -1.478718   -.1726083
+ Trinidad and Tobago  |  -.3894305   .3016311    -1.29   0.197    -.9809694    .2021083
+              Uganda  |   .1551334   .2872745     0.54   0.589    -.4082502     .718517
+             Ukraine  |  -.1268215   .3015694    -0.42   0.674    -.7182393    .4645963
+      United Kingdom  |    -.76052   .3274629    -2.32   0.020    -1.402718   -.1183216
+       United States  |  -.6190715   .2868707    -2.16   0.031    -1.181663   -.0564798
+             Uruguay  |  -.4297224   .2878526    -1.49   0.136    -.9942397    .1347949
+          Uzbekistan  |   .2662382   .3440647     0.77   0.439    -.4085186    .9409949
+             Vanuatu  |  -.3902651   .3550984    -1.10   0.272     -1.08666    .3061302
+       Venezuela, RB  |   .3542098   .7441439     0.48   0.634    -1.105156    1.813575
+            Viet Nam  |   .2233646   .2859967     0.78   0.435     -.337513    .7842423
+  West Bank and Gaza  |  -.6013722   .3022546    -1.99   0.047    -1.194134   -.0086107
+         Yemen, Rep.  |  -.1722713   .3174666    -0.54   0.587    -.7948657    .4503231
+              Zambia  |   .1200655    .283558     0.42   0.672    -.4360296    .6761606
+            Zimbabwe  |   .1163251   .4238607     0.27   0.784    -.7149223    .9475725
+                      |
+                _cons |   2.086384   .2646267     7.88   0.000     1.567416    2.605352
+---------------------------------------------------------------------------------------
+
+.         outreg2 using "Output/Reg10.xml", replace
+Output/Reg10.xml
+dir : seeout
+
+.                         
+.                         
+. log close 
+      name:  <unnamed>
+       log:  /Users/gaelatta/Desktop/ECON_2708/Final Project/Data/Logs/FinalProject.log
+  log type:  text
+ closed on:   8 Apr 2025, 15:50:20
+----------------------------------------------------------------------------------------
